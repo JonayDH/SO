@@ -1,0 +1,51 @@
+tokens: son los argumentos de un comando
+
+	- words: son palabras
+	- operando: son caracteres especiales que modifican el comportamiento de la shell
+
+Podemos añadir "variables" temporales:
+
+	usamos algo=otro y cuando ponemos $algo se sustiye por otro:
+
+		ejemplo: 
+
+		COLOR=verde
+		echo $COLOR -> se imprime "verde"
+
+Bash puede funcionar de dos formas:
+
+	- Modo interactivo: es decir, la manera normal y "grafica"
+	- Modo no interactivo: que bash ejecute scripts (archivos .sh) -> bash ./archivo
+
+La ejecución puede ser de dos formas:
+
+	- Síncrona: Hasta que no termine el programa no puedes volver a interactuar con la terminal
+	- Asíncrona: Se le añade un & al final del ./archivo para que se ejecute en segundo plano y podamos seguir usando la terminal`
+
+Bash lo que trata de ejecutar son grupos de comandos aunque nosotros pongamos un comando simple, esto implica que en un mismo prompt / linea
+de comandos podemos enviar varios comandos a la vez usando ; (echo hola; echo adios; ls; cd...)
+
+Estado de salida (return x):
+
+	./programa argumento && echo "bien" -> si el primer programa tuvo un estado de salida 0 (return 0) entonces se ejecuta el echo
+	                                       esto se puede ampliar y poner mas programas a la vez. (Programa salió bien)
+
+	./programa argumento || echo "mal" -> si el primer programa tuvo un estado de salida 1 (return 1) entonces se ejecuta el echo
+	                                       esto se puede ampliar y poner mas programas a la vez. (Programa salió mal)
+
+se pueden combinar los dos para tener un mensaje distinto dependiendo de si salio bien o mal:
+
+	./programa argumento && echo "bien" || echo "mal"
+
+Tambien podemos redirigir la salida de un comando a la entrada de otro usando "|":
+
+	comando1 | comando2  -> cat codigo.cc | grep iostream  (cat muestra el codigo por pantalla, pero en vez de mostrarlo se lo envia
+																													a grep, que busca palabras, para que busque iostream en el codigo)
+
+
+Comandos importantes:
+
+	- cat -> concatena archivos y los imprime por pantalla
+	- ls -> muestra información sobre los archivos
+	- man -> muestra un manual de los comandos
+
