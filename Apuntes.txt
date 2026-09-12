@@ -49,3 +49,26 @@ Comandos importantes:
 	- ls -> muestra información sobre los archivos
 	- man -> muestra un manual de los comandos
 
+
+Permisos de archivos:
+
+cuando nosotros usamos el comando ls -l a la izquierda de cada archivo/carpeta pone lo siguiente:
+
+---------- 1 jonay jonay 44 may 6 12:31 archivo
+
+cada uno de esos - tiene un significado:
+
+ - El primero indica si es un archivo o es un directorio (d -> directorio, - -> archivo)
+ - Los otros 9 que quedan son los permisos, que agrupan en grupos de tres 
+
+ existen tres permisos: r -> leer, w -> escribir, x -> ejecutar.
+
+ - Las siguientes tres - indican los permisos que tiene el dueño del archivo
+ - Las otras los permisos del grupo
+ - Las ultimas los permisos del grupo
+
+Supongamos que queremos darnos permisos de leer y escribir (rw-  -> 110 -> 6) y al resto no le queremos dar nada (--- -> 000 -> 0), 
+entonces usariamos el comando chmod 600 y los 10 guiones se quedarian asi: -rw-------. De esta forma se pueden cambiar los permisos
+usando chmod
+
+Tambien se puede cambiar el dueño del archivo usando chown
