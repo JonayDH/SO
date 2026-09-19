@@ -72,3 +72,97 @@ entonces usariamos el comando chmod 600 y los 10 guiones se quedarian asi: -rw--
 usando chmod
 
 Tambien se puede cambiar el dueño del archivo usando chown
+
+
+/// Video 3
+
+Redirecciones de la salida:
+
+Se puede redireccionar la salida de un comando a un fichero usando ">", esto sobreescribe el fichero
+cada vez que ejecutemos el comando, por lo que lo tenía anteriormente es borrado:
+
+ls -l > fichero.txt
+
+Esto se puede "arreglar" poniendo ">>" para que lo que haga sea añadir contenido al fichero
+en vez de borrar lo que ya estaba y escribir denuevo:
+
+ls -l >> fichero.txt
+
+Si queremos redireccionar los errores podemos usar "2>" o "2>>" para añadir contenido al fichero
+
+ls -l 2> errores.txt
+ls -l 2>> errores.txt
+
+> -> Redirige la salida estandar sobreescribiendo el fichero
+>> -> Redirige la salida estandar añadidendo lineas al fichero
+2> -> Redigire la salida de errores sobreescribiendo el fichero
+2>> -> Redirige la salida de errores añadiendo líneas al fichero
+
+Redirecciones de entrada:
+
+También se puede redireccionar la entrada para poder usar un fichero como
+argumento de entrada para un comando usando "<":
+
+sort < fichero.txt (Esto ordena fichero.txt)
+
+Dobles redirecciones:
+
+No solo se puede hacer o direccionar salida o direccionar entrada, se puede hacer ambas
+a la vez:
+
+sort < ordenar.txt > ordenado.txt  (Ordena el fichero "ordenar.txt" y lo guarda en "ordenado.txt")
+
+
+Tuberias:
+
+Las tuberias nos permiten conectar la salida estandar de un comando con la entrada de otro,
+para esto se usa el símbolo "|":
+
+Lo que se hace es poner un primer comando que es una fuente de información y luego se
+va filtrando la información añadiendo otros comandos con |
+
+Filtros:
+
+sort: ordena los elementos
+uniq: elimina caracteres repetidos
+cut: permite seleccionar columnas
+grep: selecciona las líneas que cumplan alguna expresión regular
+fmt: formatea las salidas
+head: muestra solo las n primeras lineas
+tail: muestras solo las n ultimas lineas
+tr: transforma/cambia caracteres por otros
+wc: permite contar palabras, líneas, etc
+
+avanzados:
+
+sed: editor de flujo mas potente que tr
+awk: interprete de comandos que permite procesar el texto de manera compleja
+
+
+Control de trabajos:
+
+Son las herramientas que nos da el sistema operativos para gestionar los procesos
+
+Comandos:
+
+ps: ver el listado de procesos
+kill: manda una señal que "mata" / termina la ejecución de un proceso
+jobs: muestra los procesos que nosotros mismos hemos iniciado
+bg: manda un proceso a segundo plano
+fg: devuelve el proceso a primer plano (la terminal se queda bloqueada
+hasta que termine la ejecución de ese comando)
+
+Se puede lanzar un proceso en segundo plano añadiendo un " &" al final del comando:
+
+Ejemplo: code . &
+
+Atajos de teclado con procesos:
+
+ctrl + c : termina el comando
+ctrl + z : para el comando pero no lo cierra
+
+
+Comando Kill:
+
+usando kill "id" podemos cerrar procesos
+
