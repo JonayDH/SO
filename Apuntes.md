@@ -166,3 +166,5 @@ Comando Kill:
 
 usando kill "id" podemos cerrar procesos
 
+
+La primera shell que te aparece al encender el ordenador es la shell de login y el resto son de no-login
