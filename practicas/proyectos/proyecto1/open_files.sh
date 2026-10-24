@@ -18,16 +18,11 @@ users_desconectados=""
 # ---- Constantes ----
 
 DIR_TEMP_USR_ONLINE=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
-trap 'rm -f "$DIR_TEMP_USR_ONLINE"' EXIT
-
 DIR_TEMP_USR_TOTAL=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
-trap 'rm -f "$DIR_TEMP_USR_TOTAL"' EXIT
-
 DIR_TEMP_USR_OFFLINE=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
-trap 'rm -f "$DIR_TEMP_USR_OFFLINE"' EXIT
-
 DIR_TEMP_USR_INTRODUCIDOS=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
-trap 'rm -f "$DIR_TEMP_USR_INTRODUCIDOS"' EXIT
+DIR_TEMP_USR_INTRODUCIDOS_SORT=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
+trap 'rm -f "$DIR_TEMP_USR_ONLINE" "$DIR_TEMP_USR_TOTAL" "$DIR_TEMP_USR_OFFLINE" "$DIR_TEMP_USR_INTRODUCIDOS" "$DIR_TEMP_USR_INTRODUCIDOS_SORT"' EXIT
 
 SORT_CMD="sort -k1,1"
 
@@ -60,9 +55,9 @@ function calcular_offline_introducidos {
     echo "${usuario}" >> "${DIR_TEMP_USR_INTRODUCIDOS}"
   done
 
-  sort "${DIR_TEMP_USR_INTRODUCIDOS}" > "${DIR_TEMP_USR_INTRODUCIDOS}"
+  sort "${DIR_TEMP_USR_INTRODUCIDOS}" > "${DIR_TEMP_USR_INTRODUCIDOS_SORT}"
 
-  comm -31 "${DIR_TEMP_USR_OFFLINE}" "${DIR_TEMP_USR_INTRODUCIDOS}"
+  comm -12 "${DIR_TEMP_USR_OFFLINE}" "${DIR_TEMP_USR_INTRODUCIDOS_SORT}"
 }
 
 # Función que muestra un error por pantalla
@@ -247,7 +242,6 @@ while [[ "$1" != "" ]]; do
       error_exit "Argumento invalido"
     ;;
   esac
-
 done
 
 comprobar_dependencias
@@ -260,12 +254,21 @@ fi
 
 if [[ "${offline}" == 1 ]]; then
 
-  if [[ ! -z $usuarios ]]; then
+  if [[ ! -z $usuarios_introducidos ]]; then
 
     usuarios_finales=$(calcular_offline_introducidos)
   else
 
     usuarios_finales=$(calcular_users_offline)
+  fi
+else 
+
+  if [[ ! -z $usuarios_introducidos ]]; then
+
+    usuarios_finales=${usuarios_introducidos}
+  else
+
+    usuarios_finales=${usuarios_conectados}
   fi
 fi
 
