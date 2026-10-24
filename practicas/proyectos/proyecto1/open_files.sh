@@ -5,10 +5,11 @@
 sort="0"
 regexp=""
 usuarios="$(who | awk '{print $1}' | sort | uniq)"
+expresion_regular=".*"
 
 # ---- Constantes ----
 
-SORT_CMD="sort -k 1"
+SORT_CMD="sort -k1,1"
 
 PROGNAME="$(basename $0)"
 FORMATO_PRINT="%-12s %10s %6s %12s\n"
@@ -68,7 +69,14 @@ function get_pid_antiguo {
 function get_num_procesos {
 
   user_existe $1
-  lsof -a -u $1 +D ${OPEN_FILES_FOLDER} | grep "REG" | wc -l 2> /dev/null
+
+  if [[ -n $OPEN_FILES_FOLDER ]]; then
+
+    lsof -a -u "$1" +D "${OPEN_FILES_FOLDER}" | grep "REG" | awk '{print $9}' | grep -e ${expresion_regular} | wc -l 2> /dev/null
+  else
+
+    lsof -a -u "$1" | grep "REG" | awk '{print $9}' | grep -e ${expresion_regular} | wc -l 2> /dev/null
+  fi
 }
 
 
@@ -109,12 +117,9 @@ function comprobar_dependencias {
 # Función que comprueba si la variable de entorno OPEN_FILES_FOLDER
 function comprobar_file_folder {
 
-  if [[ ! -z ${OPEN_FILES_FOLDER} ]]; then
+  if [[ -n ${OPEN_FILES_FOLDER} ]]; then
   
     folder_exists $OPEN_FILES_FOLDER
-  else
-
-    OPEN_FILES_FOLDER="/"
   fi
 }
 
@@ -139,7 +144,7 @@ while [[ "$1" != "" ]]; do
         error_exit "No se ha especificado expresión regular"
       fi
 
-      regexp="$1"
+      expresion_regular="$1"
       shift
     ;;
 
@@ -191,7 +196,7 @@ comprobar_file_folder
 
 if [[ "${sort}" == 1 ]]; then
 
-  SORT_CMD="sort -nr -k 4"
+  SORT_CMD="sort -k4,4nr -k1,1"
 fi
 
 printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
