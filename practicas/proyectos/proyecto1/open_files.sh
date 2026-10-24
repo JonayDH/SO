@@ -4,7 +4,6 @@
 
 sort="0"
 offline="0"
-regexp=""
 usuarios_introducidos=""
 expresion_regular=".*"
 
@@ -13,7 +12,6 @@ expresion_regular=".*"
 usuarios_finales=""
 users_totales="$(cat /etc/passwd | cut -d ':' -f 1 | sort)"
 usuarios_conectados="$(who | awk '{print $1}' | sort | uniq)"
-users_desconectados=""
 
 # ---- Constantes ----
 
@@ -31,6 +29,8 @@ FORMATO_PRINT="%-20s %7s %6s %12s\n"
 
 # ---- Funciones ----
 
+
+# Función que calcula los users que están offline
 function calcular_users_offline {
 
   for usuario in $usuarios_conectados; do
@@ -46,6 +46,26 @@ function calcular_users_offline {
   comm -31 "${DIR_TEMP_USR_ONLINE}" "${DIR_TEMP_USR_TOTAL}"
 }
 
+
+function calcular_online_introducidos {
+
+  for usuario in $usuarios_conectados; do
+
+    echo "${usuario}" >> "${DIR_TEMP_USR_ONLINE}"
+  done
+
+  for usuario in $usuarios_introducidos; do
+
+    echo "${usuario}" >> "${DIR_TEMP_USR_INTRODUCIDOS}"
+  done
+
+  sort "${DIR_TEMP_USR_INTRODUCIDOS}" > "${DIR_TEMP_USR_INTRODUCIDOS_SORT}"
+
+  comm -12 "${DIR_TEMP_USR_ONLINE}" "${DIR_TEMP_USR_INTRODUCIDOS_SORT}"
+}
+
+
+# Función que calcula que además de ser introducidos están offline
 function calcular_offline_introducidos {
 
   calcular_users_offline >> "${DIR_TEMP_USR_OFFLINE}"
@@ -59,6 +79,7 @@ function calcular_offline_introducidos {
 
   comm -12 "${DIR_TEMP_USR_OFFLINE}" "${DIR_TEMP_USR_INTRODUCIDOS_SORT}"
 }
+
 
 # Función que muestra un error por pantalla
 # Acepta 1 parámetro: $1 -- Mensaje del error
@@ -85,7 +106,7 @@ function user_existe {
 # Función que muestra como se usa el programa
 function usage {
 
-  echo "Uso: ./open_file [-h | --help] [-f regexp] [-o | --ofline] [-u usuario...] [-s | --sort]"
+  echo "Uso: ./open_files [-h | --help] [-f regexp] [-o | --offline] [-u usuario...] [-s | --sort]"
 }
 
 
@@ -105,7 +126,7 @@ function get_pid_antiguo {
   user_existe $1
   aux=$(pgrep -u $1 -o 2> /dev/null)
 
-  if [[ -z $aux ]]; then
+  if [[ -z "${aux}" ]]; then
 
     echo "NA"
   else
@@ -121,23 +142,12 @@ function get_num_procesos {
 
   user_existe $1
 
-  if [[ -n $OPEN_FILES_FOLDER ]]; then
+  if [[ -n "${OPEN_FILES_FOLDER}" ]]; then
 
-    lsof -a -u "$1" +D "${OPEN_FILES_FOLDER}" | grep "REG" | awk '{print $9}' | grep -E ${expresion_regular} | wc -l 2> /dev/null
+    lsof -a -u "$1" +D "${OPEN_FILES_FOLDER}" 2> /dev/null | grep "REG" | awk '{print $9}' | grep -E "${expresion_regular}" | wc -l 2> /dev/null
   else
 
-    lsof -a -u "$1" | grep "REG" | awk '{print $9}' | grep -E ${expresion_regular} | wc -l 2> /dev/null
-  fi
-}
-
-
-# Función que comprueba si un archivo existe
-# Acepta 1 parámetro: $1 -- Nombre del archivo
-function file_exists {
-
-  if [[ ! -e $1 ]]; then
-
-    error_exit "El archivo no existe"
+    lsof -a -u "$1" 2> /dev/null | grep "REG" | awk '{print $9}' | grep -E "${expresion_regular}" | wc -l 2> /dev/null
   fi
 }
 
@@ -158,7 +168,7 @@ function comprobar_dependencias {
 
   type lsof > /dev/null 2>&1
 
-  if [[ $? != 0 ]]; then
+  if [[ "$?" != "0" ]]; then
 
     error_exit "El comando lsof no está instalado"
   fi
@@ -173,8 +183,6 @@ function comprobar_file_folder {
     folder_exists $OPEN_FILES_FOLDER
   fi
 }
-
-
 
 
 # --- Programa principal ---
@@ -233,6 +241,7 @@ while [[ "$1" != "" ]]; do
 
     -*)
 
+      usage
       error_exit "Opcion $1 desconocida"
     ;;
 
@@ -265,7 +274,7 @@ else
 
   if [[ ! -z $usuarios_introducidos ]]; then
 
-    usuarios_finales=${usuarios_introducidos}
+    usuarios_finales=$(calcular_online_introducidos)
   else
 
     usuarios_finales=${usuarios_conectados}
