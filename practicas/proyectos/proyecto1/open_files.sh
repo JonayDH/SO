@@ -8,8 +8,11 @@ usuarios="$(who | awk '{print $1}' | sort | uniq)"
 
 # ---- Constantes ----
 
+OPEN_FILES_FOLDER="/"
 PROGNAME="$(basename $0)"
 FORMATO_PRINT="%-12s %10s %6s %12s\n"
+
+TEMPORAL_SALIDA=$(mktemp -t tmp.XXXXXXXX.openfiles.$$)
 
 # ---- Funciones ----
 
@@ -57,7 +60,7 @@ function get_user_id {
 function get_pid_antiguo {
 
   user_existe $1
-  lsof -u $1 | sort -nr -k 2 | tail -n 2 | head -n 1 | awk '{print $2}' 2> /dev/null
+  pgrep -u $1 -o 2> /dev/null
 }
 
 
@@ -78,6 +81,18 @@ function file_exists {
 
     error_exit "El archivo no existe"
   fi
+}
+
+
+# Función que mete la información de los usuarios en un fichero temporal
+# Acepta un parámetro: $1 -- Usuarios
+function rellenar_salida {
+
+  for usuario in $1; do
+
+    printf "${FORMATO_PRINT}" ${usuario} $(get_user_id $usuario) $(get_pid_antiguo $usuario) $(get_num_procesos $usuario) > ${TEMPORAL_SALIDA}
+
+  done
 }
 
 # --- Programa principal ---
@@ -148,17 +163,16 @@ while [[ "$1" != "" ]]; do
 
 done
 
+if [[ "${sort}" == 0 ]]; then
 
-printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
+  rellenar_salida $usuarios
 
-for usuario in $usuarios; do
+  printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
+  cat ${TEMPORAL_SALIDA} | sort -k 1
+else
 
-  printf "${FORMATO_PRINT}" ${usuario} $(get_user_id $usuario) $(get_pid_antiguo $usuario) $(get_num_procesos $usuario)
+  rellenar_salida $usuarios
 
-done
-
-cat << _EOF_
-
-
-
-_EOF_
+  printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
+  cat ${TEMPORAL_SALIDA} | sort -n -k 4
+fi
