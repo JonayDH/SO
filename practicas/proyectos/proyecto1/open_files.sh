@@ -5,11 +5,12 @@
 sort="0"
 offline="0"
 regexp=""
-usuarios="$(who | awk '{print $1}' | sort | uniq)"
+usuarios_introducidos=""
 expresion_regular=".*"
 
 # ---- Variables ----
 
+usuarios_finales=""
 users_totales="$(cat /etc/passwd | cut -d ':' -f 1 | sort)"
 usuarios_conectados="$(who | awk '{print $1}' | sort | uniq)"
 users_desconectados=""
@@ -17,18 +18,51 @@ users_desconectados=""
 # ---- Constantes ----
 
 DIR_TEMP_USR_ONLINE=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
+trap 'rm -f "$DIR_TEMP_USR_ONLINE"' EXIT
+
 DIR_TEMP_USR_TOTAL=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
+trap 'rm -f "$DIR_TEMP_USR_TOTAL"' EXIT
+
+DIR_TEMP_USR_OFFLINE=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
+trap 'rm -f "$DIR_TEMP_USR_OFFLINE"' EXIT
+
+DIR_TEMP_USR_INTRODUCIDOS=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
+trap 'rm -f "$DIR_TEMP_USR_INTRODUCIDOS"' EXIT
 
 SORT_CMD="sort -k1,1"
 
 PROGNAME="$(basename $0)"
-FORMATO_PRINT="%-12s %10s %6s %12s\n"
+FORMATO_PRINT="%-20s %7s %6s %12s\n"
 
 # ---- Funciones ----
 
 function calcular_users_offline {
 
-  comm -3 "${DIR_TEMP_USR_TOTAL}" "${DIR_TEMP_USR_ONLINE}"
+  for usuario in $usuarios_conectados; do
+
+    echo "${usuario}" >> "${DIR_TEMP_USR_ONLINE}"
+  done
+
+  for usuario in $users_totales; do
+
+    echo "${usuario}" >> "${DIR_TEMP_USR_TOTAL}"
+  done
+
+  comm -31 "${DIR_TEMP_USR_ONLINE}" "${DIR_TEMP_USR_TOTAL}"
+}
+
+function calcular_offline_introducidos {
+
+  calcular_users_offline >> "${DIR_TEMP_USR_OFFLINE}"
+
+  for usuario in $usuarios_introducidos; do
+
+    echo "${usuario}" >> "${DIR_TEMP_USR_INTRODUCIDOS}"
+  done
+
+  sort "${DIR_TEMP_USR_INTRODUCIDOS}" > "${DIR_TEMP_USR_INTRODUCIDOS}"
+
+  comm -31 "${DIR_TEMP_USR_OFFLINE}" "${DIR_TEMP_USR_INTRODUCIDOS}"
 }
 
 # Función que muestra un error por pantalla
@@ -74,7 +108,15 @@ function get_user_id {
 function get_pid_antiguo {
 
   user_existe $1
-  pgrep -u $1 -o 2> /dev/null
+  aux=$(pgrep -u $1 -o 2> /dev/null)
+
+  if [[ -z $aux ]]; then
+
+    echo "NA"
+  else
+
+    echo $aux
+  fi
 }
 
 
@@ -173,8 +215,6 @@ while [[ "$1" != "" ]]; do
 
     -u | --user)
 
-      usuarios=""
-
       shift
 
       if [[ $1 == "" || $1 == -* ]]; then
@@ -185,7 +225,7 @@ while [[ "$1" != "" ]]; do
       while [[ $1 != "" && $1 != -* ]]; do
 
         user_existe $1
-        usuarios="$usuarios $1"
+        usuarios_introducidos="$usuarios_introducidos $1"
         shift
       done
     ;;
@@ -220,12 +260,18 @@ fi
 
 if [[ "${offline}" == 1 ]]; then
 
-  usuarios=$(calcular_users_offline)
+  if [[ ! -z $usuarios ]]; then
+
+    usuarios_finales=$(calcular_offline_introducidos)
+  else
+
+    usuarios_finales=$(calcular_users_offline)
+  fi
 fi
 
 printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
 
-for usuario in $usuarios; do
+for usuario in $usuarios_finales; do
 
   printf "${FORMATO_PRINT}" ${usuario} $(get_user_id $usuario) $(get_pid_antiguo $usuario) $(get_num_procesos $usuario)
 
