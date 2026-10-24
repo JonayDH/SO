@@ -47,6 +47,7 @@ function calcular_users_offline {
 }
 
 
+# Función que calcula los usuarios que además de ser introducidos están online
 function calcular_online_introducidos {
 
   for usuario in $usuarios_conectados; do
@@ -65,7 +66,7 @@ function calcular_online_introducidos {
 }
 
 
-# Función que calcula que además de ser introducidos están offline
+# Función que calcula los usuarios que además de ser introducidos están offline
 function calcular_offline_introducidos {
 
   calcular_users_offline >> "${DIR_TEMP_USR_OFFLINE}"
