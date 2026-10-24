@@ -3,11 +3,21 @@
 # ---- Opciones ----
 
 sort="0"
+offline="0"
 regexp=""
 usuarios="$(who | awk '{print $1}' | sort | uniq)"
 expresion_regular=".*"
 
+# ---- Variables ----
+
+users_totales="$(cat /etc/passwd | cut -d ':' -f 1 | sort)"
+usuarios_conectados="$(who | awk '{print $1}' | sort | uniq)"
+users_desconectados=""
+
 # ---- Constantes ----
+
+DIR_TEMP_USR_ONLINE=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
+DIR_TEMP_USR_TOTAL=$(mktemp -t tmp.XXXXXXXXXX.openfiles.$$)
 
 SORT_CMD="sort -k1,1"
 
@@ -16,6 +26,10 @@ FORMATO_PRINT="%-12s %10s %6s %12s\n"
 
 # ---- Funciones ----
 
+function calcular_users_offline {
+
+  comm -3 "${DIR_TEMP_USR_TOTAL}" "${DIR_TEMP_USR_ONLINE}"
+}
 
 # Función que muestra un error por pantalla
 # Acepta 1 parámetro: $1 -- Mensaje del error
@@ -72,10 +86,10 @@ function get_num_procesos {
 
   if [[ -n $OPEN_FILES_FOLDER ]]; then
 
-    lsof -a -u "$1" +D "${OPEN_FILES_FOLDER}" | grep "REG" | awk '{print $9}' | grep -e ${expresion_regular} | wc -l 2> /dev/null
+    lsof -a -u "$1" +D "${OPEN_FILES_FOLDER}" | grep "REG" | awk '{print $9}' | grep -E ${expresion_regular} | wc -l 2> /dev/null
   else
 
-    lsof -a -u "$1" | grep "REG" | awk '{print $9}' | grep -e ${expresion_regular} | wc -l 2> /dev/null
+    lsof -a -u "$1" | grep "REG" | awk '{print $9}' | grep -E ${expresion_regular} | wc -l 2> /dev/null
   fi
 }
 
@@ -123,6 +137,9 @@ function comprobar_file_folder {
   fi
 }
 
+
+
+
 # --- Programa principal ---
 
 while [[ "$1" != "" ]]; do
@@ -150,6 +167,8 @@ while [[ "$1" != "" ]]; do
 
     -o | --offline)
 
+      offline="1"
+      shift
     ;;
 
     -u | --user)
@@ -197,6 +216,11 @@ comprobar_file_folder
 if [[ "${sort}" == 1 ]]; then
 
   SORT_CMD="sort -k4,4nr -k1,1"
+fi
+
+if [[ "${offline}" == 1 ]]; then
+
+  usuarios=$(calcular_users_offline)
 fi
 
 printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
