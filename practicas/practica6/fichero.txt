@@ -1,0 +1,22 @@
+=== [1mInformación del sistema para Jonay(B[m ===
+
+(B[0;4mVersión del sistema(B[m
+Linux Jonay 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+(B[0;4mTiempo de encendido del sistema(B[m
+ 12:35:37 up  1:20,  1 user,  load average: 0,15, 0,18, 0,24
+
+(B[0;4mInformación sobre el disco duro del sistema(B[m
+S.ficheros     bloques de 1K   Usados Disponibles Uso% Montado en
+tmpfs                 812668     2120      810548   1% /run
+/dev/sda2          205310952 31812488   162996476  17% /
+tmpfs                4063340    36500     4026840   1% /dev/shm
+tmpfs                   5120        8        5112   1% /run/lock
+tmpfs                 812668      152      812516   1% /run/user/1000
+
+(B[0;4mInformación sobre el uso del disco duro de los directorios /home(B[m
+
+USADO / DIRECTORIO
+14269672	/home/jonay
+
+Actualizado el [32m24/10/26 12:35:37 p. m.CEST(B[m por [1m[31mjonay(B[m

@@ -75,7 +75,7 @@ while [[ $1 != "" ]] do
         error_exit "Falta el argumento de $1"
       fi
 
-      while [[ $1 != "" || $1 != -* ]] do
+      while [[ $1 != "" || $1 != -* ]]; do
 
         shift
         USERS="$USERS $1"
