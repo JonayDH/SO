@@ -8,11 +8,10 @@ usuarios="$(who | awk '{print $1}' | sort | uniq)"
 
 # ---- Constantes ----
 
-OPEN_FILES_FOLDER="/"
+SORT_CMD="sort -k 1"
+
 PROGNAME="$(basename $0)"
 FORMATO_PRINT="%-12s %10s %6s %12s\n"
-
-TEMPORAL_SALIDA=$(mktemp -t tmp.XXXXXXXX.openfiles.$$)
 
 # ---- Funciones ----
 
@@ -69,7 +68,7 @@ function get_pid_antiguo {
 function get_num_procesos {
 
   user_existe $1
-  lsof -u $1 | grep "REG" | wc -l 2> /dev/null
+  lsof -a -u $1 +D ${OPEN_FILES_FOLDER} | grep "REG" | wc -l 2> /dev/null
 }
 
 
@@ -84,15 +83,39 @@ function file_exists {
 }
 
 
-# Función que mete la información de los usuarios en un fichero temporal
-# Acepta un parámetro: $1 -- Usuarios
-function rellenar_salida {
+# Función que comprueba si una carpeta existe
+# Acepta 1 parámetro: $1 -- rutra de la carpeta
+function folder_exists {
 
-  for usuario in $1; do
+  if [[ ! -d $1 ]]; then
 
-    printf "${FORMATO_PRINT}" ${usuario} $(get_user_id $usuario) $(get_pid_antiguo $usuario) $(get_num_procesos $usuario) > ${TEMPORAL_SALIDA}
+    error_exit "La ruta de la carpeta no es válida"
+  fi
+}
 
-  done
+
+# Función que comprueba si las dependencias del programa están instaladas o no
+function comprobar_dependencias {
+
+  type lsof > /dev/null 2>&1
+
+  if [[ $? != 0 ]]; then
+
+    error_exit "El comando lsof no está instalado"
+  fi
+}
+
+
+# Función que comprueba si la variable de entorno OPEN_FILES_FOLDER
+function comprobar_file_folder {
+
+  if [[ ! -z ${OPEN_FILES_FOLDER} ]]; then
+  
+    folder_exists $OPEN_FILES_FOLDER
+  else
+
+    OPEN_FILES_FOLDER="/"
+  fi
 }
 
 # --- Programa principal ---
@@ -163,16 +186,18 @@ while [[ "$1" != "" ]]; do
 
 done
 
-if [[ "${sort}" == 0 ]]; then
+comprobar_dependencias
+comprobar_file_folder
 
-  rellenar_salida $usuarios
+if [[ "${sort}" == 1 ]]; then
 
-  printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
-  cat ${TEMPORAL_SALIDA} | sort -k 1
-else
-
-  rellenar_salida $usuarios
-
-  printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
-  cat ${TEMPORAL_SALIDA} | sort -n -k 4
+  SORT_CMD="sort -nr -k 4"
 fi
+
+printf "${FORMATO_PRINT}" "USUARIO" "UID" "PID_ANTIGUO" "N_ARCHIVOS"
+
+for usuario in $usuarios; do
+
+  printf "${FORMATO_PRINT}" ${usuario} $(get_user_id $usuario) $(get_pid_antiguo $usuario) $(get_num_procesos $usuario)
+
+done | ${SORT_CMD}
