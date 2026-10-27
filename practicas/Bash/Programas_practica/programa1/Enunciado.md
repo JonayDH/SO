@@ -1,6 +1,6 @@
 # Programa 1
 
-Hacer un programa que muestre el % de CPU que está usando cada proceso:
+Hacer un programa que muestre el % de CPU que está usando cada fichero abierto:
 
 ## Formato:
 

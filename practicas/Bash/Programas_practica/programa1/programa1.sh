@@ -7,6 +7,7 @@ num_procesos="0"
 procesos=""
 
 comando_lsof=""
+comando_head=""
 contador="1"
 
 # --- Constantes ---
@@ -116,34 +117,19 @@ if [[ ! -z ${usuario} ]]; then
   comando_lsof="-u ${usuario}"
 fi
 
-echo "PID --- %CPU"
-
 if [[ $num_procesos -gt "0" ]]; then
 
-  procesos=$(lsof ${comando_lsof} | awk '{print $2}' | sort -n | uniq | tail -n +2)
-
-  for proceso in $procesos; do
-
-    if [[ ${contador} -gt ${num_procesos} ]]; then
-
-      exit 0
-    fi
-
-    aux=$(get_cpu $proceso)
-
-    echo "${proceso} --> ${aux}"
-
-    contador=$(( $contador + 1 ))
-  done
-
-else 
-
-  procesos=$(lsof ${comando_lsof} | awk '{print $2}' | sort -n | uniq | tail -n +2)
-
-  for proceso in $procesos; do
-
-    aux=$(get_cpu $proceso)
-
-    echo "${proceso} --> ${aux}"
-  done
+  comando_head="head -n ${num_procesos}"
 fi
+
+echo "PID --- %CPU"
+
+procesos=$(lsof ${comando_lsof} | awk '{print $2}' | sort -n | uniq | tail -n +2 | ${comando_head})
+
+for proceso in $procesos; do
+
+  aux=$(get_cpu $proceso)
+
+  echo "${proceso} --> ${aux}"
+
+done
