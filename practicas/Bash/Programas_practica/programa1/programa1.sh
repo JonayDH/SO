@@ -147,17 +147,3 @@ else
     echo "${proceso} --> ${aux}"
   done
 fi
-
-
-
-
-
-
-
-
-
-
-
-
-# ps -aux -q 6730 --no-header | awk '{print $3}'
-# lsof -u ${usuario} | awk '{print $2}' | sort -n | uniq | tail -n +2
