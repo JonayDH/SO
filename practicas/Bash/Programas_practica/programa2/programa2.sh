@@ -7,7 +7,7 @@ num_procesos="0"
 procesos=""
 
 comando_lsof=""
-comando_head=""
+comando_head="head"
 contador="1"
 
 # --- Constantes ---
