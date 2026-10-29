@@ -7,12 +7,16 @@ num_procesos="0"
 procesos=""
 
 comando_lsof=""
-comando_head="head"
+comando_head="cat"
 contador="1"
+
+nombre_fichero=""
 
 # --- Constantes ---
 
 PROGNAME="$(basename "$0")"
+FORMATO_PRINT="%40s|%10s|%10s|\n"
+SORT_CMD="sort -n -k 2,2"
 
 # --- Funciones ---
 
@@ -28,9 +32,26 @@ function error_exit() {
   exit 1
 }
 
+function fichero_existe() {
+
+  respuesta=""
+
+  if [[ -f $1 ]]; then
+
+    echo -n "El fichero existe, desea sobreescribirlo [S/N]: "
+    read respuesta
+
+    if [[ "${respuesta}" != "S" ]]; then
+
+      echo "Programa abortado"
+      exit 2
+    fi
+  fi
+}
+
 function print_help() {
 
-  echo "USO: ./programa1.sh [-h] [-u | --user usuario] [-f | --first n]"
+  echo "USO: ./programa1.sh [-h] [-u | --user usuario] [-p | --primeros n] [-s | --sort] [-f | --file fichero]"
 }
 
 function user_existe() {
@@ -53,7 +74,28 @@ function check_numero() {
 
 function get_cpu() {
 
-  ps -aux -q $1 --no-header | awk '{print $3}'
+  aux=$(ps -aux -q $1 --no-header | awk '{print $3}')
+
+  if [[ -z "${aux}" ]]; then
+
+    echo "N/A"
+  else
+
+    echo $aux
+  fi
+}
+
+function get_nombre() {
+
+  aux=$(ps -aux -q $1 --no-header | awk '{print $11}')
+
+  if [[ -z "${aux}" ]]; then
+
+    echo "N/A"
+  else
+
+    echo $aux
+  fi
 }
 
 # --- Programa principal ---
@@ -66,6 +108,22 @@ while [[ $1 != "" ]]; do
 
       print_help
       exit 0
+    ;;
+
+    -f | --fichero )
+
+      shift
+
+      if [[ $1 == "" || $1 == -* ]]; then
+
+        error_exit "No se ha especificado fichero"
+      fi
+
+      fichero_existe $1
+
+      nombre_fichero=$1
+
+      shift
     ;;
 
     -u | --user )
@@ -84,7 +142,7 @@ while [[ $1 != "" ]]; do
       shift
     ;;
 
-    -f | --first )
+    -p | --primeros )
 
       shift
 
@@ -98,6 +156,14 @@ while [[ $1 != "" ]]; do
       num_procesos=$1
 
       shift
+    ;;
+
+    -s | --sort )
+
+      SORT_CMD="sort -nr -k 3,3"
+
+      shift
+
     ;;
 
     -* )
@@ -122,14 +188,24 @@ if [[ $num_procesos -gt "0" ]]; then
   comando_head="head -n ${num_procesos}"
 fi
 
-echo "PID --- %CPU"
-
 procesos=$(lsof ${comando_lsof} | awk '{print $2}' | sort -n | uniq | tail -n +2 | ${comando_head})
 
-for proceso in $procesos; do
+if [[ ! -z ${nombre_fichero} ]]; then
 
-  aux=$(get_cpu $proceso)
+  printf "${FORMATO_PRINT}" "NOMBRE" "PID" "%CPU" > ${nombre_fichero}
 
-  echo "${proceso} --> ${aux}"
+  for proceso in $procesos; do
 
-done
+    printf "${FORMATO_PRINT}" $(get_nombre $proceso) ${proceso} $(get_cpu $proceso)
+
+  done | ${SORT_CMD} >> ${nombre_fichero}
+else
+
+  printf "${FORMATO_PRINT}" "NOMBRE" "PID" "%CPU"
+
+  for proceso in $procesos; do
+
+    printf "${FORMATO_PRINT}" $(get_nombre $proceso) ${proceso} $(get_cpu $proceso)
+
+  done | ${SORT_CMD}
+fi

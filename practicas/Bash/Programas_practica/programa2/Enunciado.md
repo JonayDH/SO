@@ -1,5 +1,11 @@
 # Modificar el programa desarrollado ayer para que se comporte de la siguiente forma:
 
+Hacer una tabla que sea de la siguiente manera (usando el comando printf):
+
+nombre/comando  pid  %cpu
+
+Si en la columna de nombre/comando o en la columna de %cpu no obtenemos nada entonces ponemos N/A en ese hueco de la tabla
+
 Por defecto el programa ordenara los archivos por el número de PID (de menos PID a más PID), si se pone la opción -s | --sort los ordenara por el porcentaje de cpu, de mayor de menor
 
 ## Por si la modificación es muy corta:
