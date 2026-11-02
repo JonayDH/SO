@@ -1,0 +1,14 @@
+pepe antonio
+hola 1
+hola 2
+hola 3
+hola 4
+
+
+jonay root sys
+
+lista_user="$lista_user $1"
+lista_user=root
+lista_user=sys
+
+lista_user= jonay root sys
