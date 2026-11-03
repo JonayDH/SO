@@ -16,14 +16,14 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - Que forma parte del núcleo, porque un microkernel concentra los servicios básicos.
    - Que queda fuera del sistema operativo, aunque sea un servicio básico.
 
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 3 — Que queda fuera del sistema operativo, aunque sea un servicio básico.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 3 — Que queda fuera del sistema operativo, aunque sea un servicio básico.</details>
 
 2. ¿Por qué la perspectiva comercial no da una definición precisa de sistema operativo?
    - Porque lo que se incluye varía enormemente de un sistema a otro.
    - Porque deja fuera los servicios que no se ejecutan en el núcleo.
    - Porque son los tribunales quienes deciden qué incluye cada sistema.
 
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 1 — Porque lo que se incluye varía enormemente de un sistema a otro.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 1 — Porque lo que se incluye varía enormemente de un sistema a otro.</details>
 
 3. Desde la perspectiva del sistema informático, ¿cuáles son funciones del sistema operativo? Marca todas las correctas.
    - Gestionar los recursos computacionales y asignarlos a los programas.
@@ -31,14 +31,14 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - Controlar la ejecución de los programas y el acceso a la E/S.
    - Hacer el trabajo directamente útil para los usuarios del sistema.
 
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Gestionar los recursos computacionales y asignarlos a los programas.; opción 3 — Controlar la ejecución de los programas y el acceso a la E/S.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Gestionar los recursos computacionales y asignarlos a los programas.; opción 3 — Controlar la ejecución de los programas y el acceso a la E/S.</details>
 
 4. En un mainframe, muchos usuarios trabajan desde terminales conectadas a un gran ordenador central. ¿Qué objetivo prioriza el diseño de su sistema operativo?
    - La facilidad de uso, porque cada usuario tiene su propia terminal.
    - El aprovechamiento de los recursos compartidos entre los usuarios.
    - La mínima interacción con los usuarios sentados ante las terminales.
 
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 2 — El aprovechamiento de los recursos compartidos entre los usuarios.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 2 — El aprovechamiento de los recursos compartidos entre los usuarios.</details>
 
 5. ¿Qué tienen en común los sistemas operativos de escritorio, de mainframe y empotrados?
    - La interfaz de usuario con la que se ejecutan y supervisan los programas.
@@ -65,7 +65,7 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - A vuelve a la cola de trabajos en el disco magnético.
    - A espera hasta que B termine o pida una operación de E/S.
    
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 4 — A espera hasta que B termine o pida una operación de E/S.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 4 — A espera hasta que B termine o pida una operación de E/S.</details>
 
 3. ¿Cuál de estas tareas no tenía que realizar el sistema operativo de un sistema multiprogramado?
    - Planificación de trabajos, para elegir el siguiente que se carga en memoria.
@@ -242,7 +242,7 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - Eyectar la bandeja del lector de DVD /dev/sr0.
    - Leer en crudo, bloque a bloque, el contenido del disco del lector /dev/sr0.
    
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Recibir datos de un microcontrolador por el puerto serie /dev/ttyUSB0.; opción 4 — Leer en crudo, bloque a bloque, el contenido del disco del lector /dev/sr0.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Recibir datos de un microcontrolador por el puerto serie /dev/ttyUSB0.; opción 4 — Leer en crudo, bloque a bloque, el contenido del disco del lector /dev/sr0.</details>
 
 ### Autoevaluación 3
 
@@ -252,7 +252,7 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - Porque la CPU no puede acceder directamente a la memoria principal.
    - Porque la memoria principal solo puede contener programas y no datos.
    
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Porque la memoria principal es demasiado pequeña para todos los datos y programas del sistema.; opción 2 — Porque los datos de la memoria principal se pierden si falla la alimentación.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Porque la memoria principal es demasiado pequeña para todos los datos y programas del sistema.; opción 2 — Porque los datos de la memoria principal se pierden si falla la alimentación.</details>
 
 2. Una aplicación de fotografía guarda una imagen en formato JPEG. ¿A quién le incumbe cómo se codifica la imagen dentro del archivo?
    - Al sistema de archivos, que conoce el formato de cada tipo de archivo.
@@ -321,7 +321,7 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - La shell de UNIX la ofrece, junto a la línea de comandos, mediante scripts.
    - Los comandos se introducen uno a uno y se ejecutan conforme se escriben.
    
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Los comandos se listan en archivos que después se ejecutan.; opción 3 — La shell de UNIX la ofrece, junto a la línea de comandos, mediante scripts.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Los comandos se listan en archivos que después se ejecutan.; opción 3 — La shell de UNIX la ofrece, junto a la línea de comandos, mediante scripts.</details>
 
 ## Tema 6: Interfaz de programación de aplicaciones
 
@@ -377,7 +377,7 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - Con una tabla en memoria, en un registro solo se pasa la dirección de la tabla.
    - Con la tabla o la pila, el sistema operativo no necesita comprobar los argumentos.
    
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Pasarlos en registros de la CPU es lo más eficiente, pero limita el número de argumentos.; opción 3 — Con una tabla en memoria, en un registro solo se pasa la dirección de la tabla.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Pasarlos en registros de la CPU es lo más eficiente, pero limita el número de argumentos.; opción 3 — Con una tabla en memoria, en un registro solo se pasa la dirección de la tabla.</details>
 
 ### Autoevaluación 3
 
@@ -569,7 +569,7 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - Puede ejecutarse en hardware sin modo dual de operación.
    - Un error en el núcleo no puede bloquear el sistema, porque el núcleo es muy pequeño.
    
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Se pueden añadir servicios nuevos sin modificar el núcleo.; opción 2 — El núcleo, al ser muy pequeño, es fácil de portar a otras plataformas.; opción 4 — Un servicio que falla puede reiniciarse sin afectar a los demás.
+      <details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Se pueden añadir servicios nuevos sin modificar el núcleo.; opción 2 — El núcleo, al ser muy pequeño, es fácil de portar a otras plataformas.; opción 4 — Un servicio que falla puede reiniciarse sin afectar a los demás.
 
 3. En Windows NT 4.0 los diseñadores trasladaron más servicios al espacio del núcleo. ¿Qué problema intentaban resolver?
    - El pobre rendimiento, sobre todo en las operaciones gráficas.
@@ -867,7 +867,7 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - Baja latencia de asignación, para que el proceso empiece pronto tras ser elegido.
    - Rechazar las tareas cuyas restricciones de tiempo no se puedan garantizar.
    
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Planificación con prioridades, con prioridad fija y máxima para los procesos de tiempo real.; opción 3 — Baja latencia de asignación, para que el proceso empiece pronto tras ser elegido.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 1 — Planificación con prioridades, con prioridad fija y máxima para los procesos de tiempo real.; opción 3 — Baja latencia de asignación, para que el proceso empiece pronto tras ser elegido.</details>
 
 3. ¿Por qué los puntos de expropiación no siempre bastan para conseguir una latencia de asignación baja?
    - Porque obligan a proteger todas las estructuras del núcleo con mecanismos de sincronización.
@@ -1139,7 +1139,7 @@ Recopilación literal de las preguntas y opciones de los temas 1 al 14, excluido
    - Cada hilo hace push_back() de un elemento distinto.
    - Cada hilo modifica un elemento distinto, que ya estaba en el vector.
    
-      <details><summary>Mostrar respuesta</summary><details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 2 — Todos los hilos solo leen el vector.; opción 4 — Cada hilo modifica un elemento distinto, que ya estaba en el vector.</details>
+      <details><summary>Mostrar respuesta</summary>**Respuestas correctas:** opción 2 — Todos los hilos solo leen el vector.; opción 4 — Cada hilo modifica un elemento distinto, que ya estaba en el vector.</details>
 
 ### Autoevaluación 2
 
