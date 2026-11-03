@@ -1,0 +1,3 @@
+./enunciado.md
+./log.txt
+./programa6.sh
