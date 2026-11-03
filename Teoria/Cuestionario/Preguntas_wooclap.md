@@ -20,6 +20,7 @@ En un sistema multiprogramado clásico (anterior al tiempo compartido), ¿en qu�
 - ii. Cuando otro trabajo termina su E/S y vuelve a estar listo.
 - iii. Cuando lo decide el operador desde la consola del sistema.
 - iv. ✅ Cuando termina o cuando solicita una operación de E/S.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### c. [7] Completar conceptos
 A la cantidad de programas cargados en la memoria principal en un instante dado se la llama **grado de multiprogramación**. En los sistemas de tiempo compartido, el tiempo de CPU que se asigna a cada usuario antes de conmutar se denomina **ventana de tiempo o cuanto de CPU**. Elegir cuál de los trabajos que ya están en memoria se ejecuta a continuación en la CPU es tarea de la **planificación de la CPU**, mientras que decidir qué trabajo se carga desde el disco para mantener la memoria llena es tarea de la **planificación de trabajos**. Los sistemas de mano priorizan la **facilidad de uso** y la **duración de la batería**.
@@ -33,6 +34,7 @@ Un clúster de 50 ordenadores conectados por una red local, con un balanceador q
 - ii. Sí, asimétrico: el balanceador actúa como procesador principal.
 - iii. ✅ No: cada ordenador tiene su memoria y sus periféricos propios.
 - iv. No: solo lo sería si todos los nodos fueran idénticos.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### e. [9]
 Un ordenador de escritorio actual tiene una CPU de 8 núcleos y una GPU dedicada. ¿Qué tipo de multiprocesamiento emplea?
@@ -41,6 +43,7 @@ Un ordenador de escritorio actual tiene una CPU de 8 núcleos y una GPU dedicada
 - ii. ✅ Ambos: SMP entre los núcleos y AMP con la GPU.
 - iii. Solo asimétrico (AMP): la CPU reparte trabajo a la GPU.
 - iv. Ninguno: haría falta más de una CPU física.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### f. [11]
 Mismo clúster, con un dato más: se dedicará al sistema de automatrícula, que recibe decenas de miles de peticiones concentradas en unos pocos días de septiembre y no puede quedarse fuera de servicio. ¿Qué arquitectura recomendarías ahora?
@@ -49,6 +52,7 @@ Mismo clúster, con un dato más: se dedicará al sistema de automatrícula, que
 - ii. Pocos nodos muy potentes con una red de muy baja latencia.
 - iii. Un único servidor muy potente, sin sincronización entre nodos.
 - iv. Nodos repartidos por Internet sin ningún nodo central.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### g. [12]
 Desde tu portátil montas una carpeta compartida del servidor del departamento y trabajas con esos archivos como si fueran locales. Sabes que están en el servidor y que sin red no puedes abrirlos. ¿Qué tipo de sistema operativo estás usando?
@@ -57,6 +61,7 @@ Desde tu portátil montas una carpeta compartida del servidor del departamento y
 - ii. ✅ Un sistema operativo de red, porque tu ordenador es autónomo.
 - iii. Un sistema operativo distribuido, porque el servidor controla tu portátil.
 - iv. Ninguno de los dos: montar una carpeta es cosa de una aplicación.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### h. [13]
 ¿Qué requisitos de tiempo real puede satisfacer el sistema operativo de propósito general de tu ordenador de escritorio?
@@ -65,6 +70,7 @@ Desde tu portátil montas una carpeta compartida del servidor del departamento y
 - ii. ✅ Tiempo real flexible (soft real-time).
 - iii. Ambos tipos de tiempo real.
 - iv. Ninguno de los dos tipos.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### i. [14]
 La unidad de control de un ABS debe ordenar que se alivie la presión del freno en menos de 20 ms desde que detecta que la rueda se bloquea. El sistema A responde en 5 ms de media, pero de vez en cuando tarda 60. El sistema B tarda siempre 15 ms, garantizados. ¿Cuál sirve?
@@ -73,6 +79,7 @@ La unidad de control de un ABS debe ordenar que se alivie la presión del freno 
 - ii. Cualquiera, si se le da máxima prioridad.
 - iii. Ninguno: eso no lo decide el sistema operativo.
 - iv. ✅ El B, porque cumple el plazo siempre.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ## 2. Segundo test
 
@@ -83,6 +90,7 @@ Cambias el SSD por uno de otra marca con un funcionamiento interno distinto, y t
 - ii. El componente de gestión de memoria para la E/S.
 - iii. ✅ El controlador de dispositivo (driver).
 - iv. La biblioteca del sistema.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### b. [3] Relacionar
 Relaciona cada situación con la técnica del sistema de E/S que la explica.
@@ -103,6 +111,7 @@ Dos procesos del mismo ordenador necesitan intercambiarse datos. ¿Qué componen
 - ii. Gestión de red.
 - iii. Gestión de la memoria principal.
 - iv. Sistema de E/S.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### e. [6]
 Un programa en C++ escribe en un archivo con std::ofstream. Ordena las piezas por las que pasa la petición, desde el programa hasta el núcleo.
@@ -116,6 +125,7 @@ Un programa en C para Linux llama a write(). ¿Qué es esa invocación, vista de
 - ii. Una excepción lanzada directamente desde el código del programa.
 - iii. Una llamada a función normal; write() hace el trabajo sin entrar en el núcleo.
 - iv. Un salto directo a la dirección de write() dentro del núcleo.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### g. [8]
 Un programa escribe 1 MB con un millón de write(fd, &c, 1), y otro lo hace con una sola write() de 1 MB. El primero es muchísimo más lento. ¿Cuál es el motivo principal?
@@ -124,6 +134,7 @@ Un programa escribe 1 MB con un millón de write(fd, &c, 1), y otro lo hace con 
 - ii. Cada write() vuelve a buscar el archivo por su nombre.
 - iii. ✅ Cada write() entra y sale del núcleo, y ese paso es costoso.
 - iv. Cada write() de un byte ocupa un bloque entero del disco.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### h. [9]
 Frente a pasar los argumentos en registros de la CPU, ¿qué tienen en común los métodos de tabla en memoria y de pila del proceso?
@@ -132,6 +143,7 @@ Frente a pasar los argumentos en registros de la CPU, ¿qué tienen en común lo
 - ii. No necesitan usar ningún registro de la CPU.
 - iii. Los argumentos quedan en la memoria del núcleo, no en la del proceso.
 - iv. ✅ No limitan el número de argumentos.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### i. [10]
 Supón que la función write() de la biblioteca del sistema ya comprueba sus argumentos antes de hacer la llamada al sistema. ¿Debe el núcleo volver a comprobarlos al atenderla?
@@ -139,7 +151,8 @@ Supón que la función write() de la biblioteca del sistema ya comprueba sus arg
 - i. No: repetiría una comprobación que ya está hecha.
 - ii. No: la excepción solo se lanza si los argumentos son válidos.
 - iii. ✅ Sí: el proceso podría invocar la llamada sin usar la biblioteca.
-- iv. Solo si el proceso pertenece a un usuario sin privilegios.
+- iv. Solo si el proceso pertenece a un usuario sin privilegios.    
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### j. [11]
 En un programa en C, ¿qué código se ejecuta antes de que empiece main() y, al acabar, recoge el valor que devuelve para terminar el proceso con él?
@@ -148,6 +161,7 @@ En un programa en C, ¿qué código se ejecuta antes de que empiece main() y, al
 - ii. ✅ La biblioteca de tiempo de ejecución.
 - iii. El núcleo, que salta directamente a main().
 - iv. El compilador, que añade ese código al principio.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### k. [12]
 Tu programa en C guarda sus resultados en un archivo y debe compilarse y funcionar en Linux y en Windows. ¿Con qué función creas el archivo?
@@ -155,7 +169,8 @@ Tu programa en C guarda sus resultados en un archivo y debe compilarse y funcion
 - i. open(): sirve para Linux, pero puede dar permisos.
 - ii. ✅ fopen(): sirve para ambos, pero no puede conceder permisos.
 - iii. CreateFile(): solo sirve para Windows.
-- iv. Invocar la llamada al sistema directamente.
+- iv. Invocar la llamada al sistema directamente.   
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### l. [13]
 Ahora el programa solo se usará en Linux, pero el archivo debe crearse con permisos que solo permitan leerlo a su propietario. ¿Con qué función lo creas?
@@ -164,6 +179,7 @@ Ahora el programa solo se usará en Linux, pero el archivo debe crearse con perm
 - ii. fopen().
 - iii. CreateFile().
 - iv. Invocar la llamada al sistema directamente.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ## 3. Tercer test
 
@@ -174,6 +190,7 @@ Un proceso llama a read() para leer de un archivo. ¿Qué hace que la CPU pase a
 - ii. La biblioteca salta directamente a la función del núcleo.
 - iii. El núcleo, que vigila los procesos, detecta la petición.
 - iv. ✅ La biblioteca ejecuta una instrucción que provoca una excepción.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### b. [3]
 Un proceso provoca a propósito una excepción (por ejemplo, haciendo una llamada al sistema) para que, ya en modo privilegiado, se ejecute su propio código. ¿Qué ocurre?
@@ -182,6 +199,7 @@ Un proceso provoca a propósito una excepción (por ejemplo, haciendo una llamad
 - ii. ✅ La CPU pasa a modo privilegiado y salta a la rutina que configuró el núcleo.
 - iii. La CPU no cambia de modo: las llamadas al sistema se ejecutan en modo usuario.
 - iv. La CPU pasa a modo privilegiado y salta a la dirección que indique el proceso.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### c. [4]
 Un proceso en modo usuario ejecuta cada una de estas operaciones. ¿Cuál provoca una excepción?
@@ -189,6 +207,7 @@ Un proceso en modo usuario ejecuta cada una de estas operaciones. ¿Cuál provoc
 - i. Escribir en una variable global del propio proceso.
 - ii. Saltar a una función de una biblioteca que ha cargado.
 - iii. ✅ Leer de la región del núcleo de su espacio de direcciones.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### d. [5]
 Dos procesos en ejecución guardan cada uno un dato propio en su dirección virtual 0x1000. ¿Qué ocurre?
@@ -197,6 +216,7 @@ Dos procesos en ejecución guardan cada uno un dato propio en su dirección virt
 - ii. ✅ La MMU traduce cada una a una dirección física distinta.
 - iii. El segundo recibe una excepción por usar una dirección ocupada.
 - iv. El núcleo cambia la dirección de uno de ellos al cargarlo.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### e. [6]
 El núcleo de un sistema invitado, dentro de una máquina virtual, ejecuta una instrucción de E/S para leer un bloque del disco. ¿Qué ocurre?
@@ -205,6 +225,7 @@ El núcleo de un sistema invitado, dentro de una máquina virtual, ejecuta una i
 - ii. Se produce una excepción y el anfitrión termina la máquina virtual.
 - iii. El núcleo invitado la traduce en una llamada al sistema del anfitrión.
 - iv. ✅ Se produce una excepción; el hipervisor simula la E/S y el invitado sigue.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### f. [7]
 Si comparamos un PC con BIOS y disco MBR con otro con UEFI y disco GPT, ¿qué necesita saber hacer la UEFI que la BIOS no necesita?
@@ -213,6 +234,7 @@ Si comparamos un PC con BIOS y disco MBR con otro con UEFI y disco GPT, ¿qué n
 - ii. Hacer el diagnóstico del hardware (POST).
 - iii. Ejecutarse desde una memoria no volátil.
 - iv. Cargar el núcleo sin pasar por un gestor de arranque.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### g. [8]
 En un PC, ¿quién lee el núcleo del sistema operativo del disco y lo carga en memoria?
@@ -221,6 +243,7 @@ En un PC, ¿quién lee el núcleo del sistema operativo del disco y lo carga en 
 - ii. El bootstrap del firmware (BIOS/UEFI).
 - iii. El código del primer bloque del disco (MBR).
 - iv. El proceso init.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### h. [9]
 El núcleo ha terminado de configurarse y acaba de crear el proceso init. ¿Qué hace que init empiece a ejecutarse?
@@ -229,6 +252,7 @@ El núcleo ha terminado de configurarse y acaba de crear el proceso init. ¿Qué
 - ii. El gestor de arranque le cede el control al terminar.
 - iii. ✅ El planificador lo elige porque es el único proceso que hay.
 - iv. Una interrupción del temporizador lo pone en marcha.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### i. [10]
 Linux tiene estructura modular y puede cargar módulos en tiempo de ejecución. Según cuánta funcionalidad se ejecuta en el núcleo, ¿qué tipo de sistema es?
@@ -237,6 +261,7 @@ Linux tiene estructura modular y puede cargar módulos en tiempo de ejecución. 
 - ii. Microkernel.
 - iii. Híbrido.
 - iv. Ninguno: «modular» es una categoría distinta.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### j. [11]
 En un diseño en capas, el planificador de la CPU necesita guardar datos en disco, y el gestor de almacenamiento necesita pedir al planificador que ceda la CPU. ¿Cómo se resuelve?
@@ -245,6 +270,7 @@ En un diseño en capas, el planificador de la CPU necesita guardar datos en disc
 - ii. Separándolos en dos capas que se comunican por mensajes.
 - iii. Moviendo uno de ellos a un proceso en modo usuario.
 - iv. ✅ Colocando ambos componentes en la misma capa.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### k. [12]
 Un fabricante diseña el sistema operativo de un termostato: microcontrolador con muy poca memoria y sin modo dual de operación. ¿Qué estructura encaja mejor?
@@ -253,6 +279,7 @@ Un fabricante diseña el sistema operativo de un termostato: microcontrolador co
 - ii. En capas.
 - iii. Modular.
 - iv. ✅ Sencilla.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### l. [13]
 El mismo fabricante diseña ahora el sistema operativo de una bomba de insulina: CPU con modo dual, y un fallo en un controlador no puede tumbar el sistema. ¿Qué estructura encaja mejor?
@@ -261,6 +288,7 @@ El mismo fabricante diseña ahora el sistema operativo de una bomba de insulina:
 - ii. En capas.
 - iii. Modular.
 - iv. Sencilla.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### m. [14]
 Un controlador de red con un bug hace un acceso a memoria inválido. ¿Qué ocurre en Linux (modular) y en MINIX 3 (microkernel)?
@@ -269,6 +297,7 @@ Un controlador de red con un bug hace un acceso a memoria inválido. ¿Qué ocur
 - ii. ✅ En Linux puede caer el sistema; en MINIX 3 solo falla ese proceso.
 - iii. En ambos cae el sistema, porque el controlador accede al hardware.
 - iv. En Linux se descarga el módulo; en MINIX 3 cae el núcleo.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ## 4. Cuarto test
 
@@ -292,6 +321,7 @@ Un programa ejecuta: if (fork() > 0) fork(); std::println("hola"). Si ningún fo
 - i. 2.
 - ii. ✅ 3.
 - iii. 4.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### d. [4] CreateProcess()
 Frente a fork() seguido de exec(), ¿qué ventaja tiene crear el proceso con CreateProcess() de Windows?
@@ -299,6 +329,7 @@ Frente a fork() seguido de exec(), ¿qué ventaja tiene crear el proceso con Cre
 - i. ✅ No duplica el espacio de direcciones del padre.
 - ii. Da más flexibilidad para configurar el hijo.
 - iii. El hijo hereda por defecto [opción incompleta en el PDF].
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### e. [5] Redirección
 Una shell ejecuta ls > salida.txt. ¿Qué recibe el programa ls para que su salida acabe en el archivo?
@@ -307,6 +338,7 @@ Una shell ejecuta ls > salida.txt. ¿Qué recibe el programa ls para que su sali
 - ii. El nombre del archivo en una variable de entorno.
 - iii. Nada: la shell copia luego lo que ls muestra.
 - iv. ✅ La salida estándar ya redirigida, por herencia.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### f. [6] exec() y archivos abiertos
 Para ejecutar ls > salida.txt, el hijo de la shell pone salida.txt como su salida estándar y llama a exec(). Si exec() libera la memoria del proceso para cargar ls, ¿por qué ls sigue escribiendo en salida.txt?
@@ -315,6 +347,7 @@ Para ejecutar ls > salida.txt, el hijo de la shell pone salida.txt como su salid
 - ii. exec() copia los archivos abiertos en la memoria de ls.
 - iii. La shell vuelve a redirigir la salida cuando ls arranca.
 - iv. ✅ Los archivos abiertos están en el PCB, no en esa memoria.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### g. Adopción de procesos
 Un padre crea un hijo, nunca llama a wait() y termina mientras el hijo sigue ejecutándose. Más tarde el hijo termina. ¿Qué ocurre con él?
@@ -322,6 +355,7 @@ Un padre crea un hijo, nunca llama a wait() y termina mientras el hijo sigue eje
 - i. Queda como zombi, porque su padre nunca llamó a wait().
 - ii. ✅ Lo adopta init, que recoge su estado de salida.
 - iii. Lo adopta init, pero se queda como zombi.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### h. [9] Inanición
 ¿Con cuál de estos algoritmos puede un proceso quedarse esperando la CPU indefinidamente (muerte por inanición)?
@@ -342,6 +376,7 @@ H1 y H2 son hilos del mismo proceso, en un núcleo de hilos uno a uno. En un cam
 - i. Usa por error la pila de H1.
 - ii. ✅ Continúa sin problemas.
 - iii. Provoca un fallo de acceso a memoria.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### b. [3] Reparto de CPU
 Una sola CPU, planificación RR y un núcleo con hilos uno a uno (1:1). El proceso A tiene 2 hilos del sistema; el proceso B, 4 hilos de una biblioteca muchos a uno (N:1). Los seis calculan sin parar y nunca se bloquean. ¿Qué parte del tiempo de CPU recibe el proceso A?
@@ -349,6 +384,7 @@ Una sola CPU, planificación RR y un núcleo con hilos uno a uno (1:1). El proce
 - i. ✅ Dos tercios.
 - ii. La mitad.
 - iii. Un tercio.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### c. [4] Captura de variable
 main() declara int i y un std::vector<std::jthread> v, y hace for (i = 0; i < 4; ++i) v.emplace_back(f, &i). Cada hilo imprime el entero al que apunta su argumento. ¿Qué se puede afirmar de lo que imprimen?
@@ -356,6 +392,7 @@ main() declara int i y un std::vector<std::jthread> v, y hace for (i = 0; i < 4;
 - i. ✅ Dos hilos pueden imprimir el mismo número.
 - ii. Cada hilo imprime un número distinto, de 0 a 3.
 - iii. Puede salir basura: i está en la pila de main().
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### d. [5] Destrucción de jthread
 main() ejecuta for (int i = 0; i < 4; ++i) { std::jthread t(f, i); } y cada llamada f(i) tarda un segundo de cálculo. En un sistema con 4 CPU libres, ¿cuánto tarda el bucle?
@@ -363,6 +400,7 @@ main() ejecuta for (int i = 0; i < 4; ++i) { std::jthread t(f, i); } y cada llam
 - i. Casi nada.
 - ii. Alrededor de 1 segundo.
 - iii. ✅ Unos 4 segundos.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### e. [6] detach()
 main() crea un hilo con std::jthread, llama a detach() sobre él y retorna de inmediato. Al hilo le quedaban 10 segundos de trabajo. ¿Qué ocurre?
@@ -370,6 +408,7 @@ main() crea un hilo con std::jthread, llama a detach() sobre él y retorna de in
 - i. El hilo acaba su trabajo y luego termina el proceso.
 - ii. El hilo sigue ejecutándose como huérfano.
 - iii. ✅ El proceso termina, y el hilo con él.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### f. [7] Cancelación con variable compartida
 Para cancelar un hilo, main() pone a true la variable global bool stop. El hilo ejecuta while (!stop) ++n. ¿Qué se puede afirmar?
@@ -377,6 +416,7 @@ Para cancelar un hilo, main() pone a true la variable global bool stop. El hilo 
 - i. Saldrá del bucle en la siguiente comprobación de stop.
 - ii. Saldrá, pero stop puede quedar con un valor corrupto.
 - iii. ✅ Puede que no salga nunca del bucle.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### g. [8] Cancelación POSIX
 Un hilo está bloqueado en read() sobre una tubería en la que nadie escribe. ¿Qué petición de cancelación lo hace terminar sin esperar a que lleguen los datos?
@@ -384,7 +424,8 @@ Un hilo está bloqueado en read() sobre una tubería en la que nadie escribe. ¿
 - i. request_stop() de std::jthread, si su bucle consulta el token.
 - ii. ✅ pthread_cancel(), con la cancelación diferida.
 - iii. Cualquiera de las dos.
-- iv. Ninguna de las dos.
+- iv. Ninguna de las dos.   
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### h. [9] Espera activa
 Una sola CPU con planificación no expropiativa. El hilo A espera con while (!ready) {} a que el hilo B ponga a true ready, que es un std::atomic<bool>. A obtiene la CPU antes que B. ¿Qué ocurre?
@@ -392,6 +433,7 @@ Una sola CPU con planificación no expropiativa. El hilo A espera con while (!re
 - i. A gasta CPU en el bucle hasta que B pone ready.
 - ii. ✅ A itera para siempre y B nunca llega a ejecutarse.
 - iii. A agota su cuanto y la CPU pasa a B.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### i. [10] Orden entre pasos
 El hilo B no debe hacer su paso 2 hasta que el hilo A haya hecho su paso 1, y cualquiera de los dos puede arrancar antes. ¿Qué solución lo garantiza?
@@ -399,6 +441,7 @@ El hilo B no debe hacer su paso 2 hasta que el hilo A haya hecho su paso 1, y cu
 - i. Semáforo a 1; A lo libera tras el paso 1 y B lo adquiere antes del 2.
 - ii. Mutex: A lo adquiere al empezar y lo libera tras el paso 1; B lo adquiere antes del paso 2.
 - iii. ✅ Semáforo a 0; A lo libera tras el paso 1 y B lo adquiere antes del paso 2.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### j. [11] release() duplicado
 Por un error, un hilo llama dos veces a release() al salir de una sección crítica protegida por un std::counting_semaphore inicializado a 1. ¿Qué ocurre a partir de entonces?
@@ -406,8 +449,10 @@ Por un error, un hilo llama dos veces a release() al salir de una sección crít
 - i. Nada: el segundo release() no tiene efecto.
 - ii. El hilo se queda bloqueado en el segundo release().
 - iii. ✅ Pueden entrar dos hilos a la vez en la sección crítica.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
 
 ### k. [12] Sección crítica
 Si la siguiente función pudiera ejecutarse en varios hilos, marca la primera línea de código de la sección crítica.
 
 - ✅ En la línea 10.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
