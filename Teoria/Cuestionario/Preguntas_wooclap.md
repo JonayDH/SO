@@ -455,4 +455,3 @@ Por un error, un hilo llama dos veces a release() al salir de una sección crít
 Si la siguiente función pudiera ejecutarse en varios hilos, marca la primera línea de código de la sección crítica.
 
 - ✅ En la línea 10.
-    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción x - (opción)</details>
