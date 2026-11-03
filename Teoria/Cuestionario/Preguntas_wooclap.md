@@ -9,8 +9,9 @@ Los sistemas multiprogramados mantienen varios trabajos en la memoria principal 
 
 - i. En la CPU, que sigue parada durante las operaciones de E/S.
 - ii. En los dispositivos de E/S, mucho más lentos que la CPU.
-- iii. ✅ En el operador, que hace de intermediario con el programador.
+- iii. En el operador, que hace de intermediario con el programador.
 - iv. En la memoria principal, que no da para tantos trabajos.
+    <details><summary>Mostrar respuesta</summary>**Respuesta correcta:** opción 3 — En el operador, que hace de intermediario con el programador.</details>
 
 ### b. [6]
 En un sistema multiprogramado clásico (anterior al tiempo compartido), ¿en qué momento deja un trabajo de ocupar la CPU?
