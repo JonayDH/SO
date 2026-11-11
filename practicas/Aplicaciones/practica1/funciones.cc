@@ -94,6 +94,8 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
 
       if (bytes_leidos == -1) {
 
+        close(source_descriptor);
+        close(destiny_descriptor);
         return std::unexpected(std::system_error(errno, std::system_category(),"Error al leer el fichero"));
       } else if (bytes_leidos == 0) {
 
@@ -106,12 +108,14 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
     buffer.resize(total_leidos);
     bytes_needed_write = total_leidos;
 
-    while (bytes_needed_write < total_bytes_write) {
+    while (total_bytes_write < bytes_needed_write) {
 
       bytes_write = write(destiny_descriptor,buffer.data() + total_bytes_write,bytes_needed_write - total_bytes_write);
 
       if (bytes_write == -1) {
 
+        close(source_descriptor);
+        close(destiny_descriptor);
         return std::unexpected(std::system_error(errno, std::system_category(),"Error al leer el fichero"));
       }
 
@@ -122,6 +126,11 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
 
       break; // Fin del archivo
     }
+
+    bytes_needed_write = 0;
+    total_bytes_write = 0;
+    bytes_write = 0;
+
 
     bytes_leidos = 0;
     total_leidos = 0;
