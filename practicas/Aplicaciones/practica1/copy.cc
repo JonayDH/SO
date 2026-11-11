@@ -34,7 +34,7 @@ int main(int argc, char* argv[]) {
     std::cerr << "Error: el origen y el destino son los mismos" << std::endl;
   }
 
-  auto result = 
+  auto result = copy_file(origen, destino);
 
   // if (TieneError(result)) {
 

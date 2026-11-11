@@ -1,10 +1,11 @@
 #include "funciones.h"
 
-#include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#include <filesystem>
-#include <string>
+#include <fcntl.h>
+#include <unistd.h>
+#include <vector>
+#include <system_error>
 
 #include <iostream> // Borrar después de las pruebas
 
@@ -57,6 +58,78 @@ bool EsMismoArchivo(const std::string& origen_ruta, const std:: string& destino_
   return false;
 }
 
-std::expected<void, std::system_error> copy_file(const std::string& src_path, const std::string& dest_path, mode_t dst_perms = 0644) {
-  
+std::expected<void, std::system_error> copy_file(const std::string& src_path, const std::string& dest_path, mode_t dst_perms) {
+
+  int source_descriptor = open(src_path.c_str(), O_RDONLY);
+
+  if (source_descriptor == -1) {
+
+    return std::unexpected(std::system_error(errno, std::system_category(),"Error al leer el fichero"));
+  }
+
+  int destiny_descriptor = open(dest_path.c_str(), O_WRONLY | O_TRUNC);
+
+  if (destiny_descriptor == -1) {
+
+    destiny_descriptor = open(dest_path.c_str(), O_WRONLY | O_CREAT, dst_perms);
+  }
+
+  std::vector<uint8_t> buffer;
+  size_t bytes_necesarios{131072};
+  ssize_t bytes_leidos{};
+  size_t total_leidos{};
+
+
+  size_t bytes_needed_write{};
+  size_t total_bytes_write{};
+  ssize_t bytes_write{};
+
+  while (true) {
+
+    while (total_leidos < bytes_necesarios) {
+
+      buffer.resize(bytes_necesarios);
+    
+      bytes_leidos = read(source_descriptor,buffer.data() + total_leidos,bytes_necesarios - total_leidos);
+
+      if (bytes_leidos == -1) {
+
+        return std::unexpected(std::system_error(errno, std::system_category(),"Error al leer el fichero"));
+      } else if (bytes_leidos == 0) {
+
+        break; // Fin del fichero
+      }
+
+      total_leidos += static_cast<size_t>(bytes_leidos);
+    }
+
+    buffer.resize(total_leidos);
+    bytes_needed_write = total_leidos;
+
+    while (bytes_needed_write < total_bytes_write) {
+
+      bytes_write = write(destiny_descriptor,buffer.data() + total_bytes_write,bytes_needed_write - total_bytes_write);
+
+      if (bytes_write == -1) {
+
+        return std::unexpected(std::system_error(errno, std::system_category(),"Error al leer el fichero"));
+      }
+
+      total_bytes_write += static_cast<size_t>(bytes_write);
+    }
+
+    if (bytes_leidos == 0) {
+
+      break; // Fin del archivo
+    }
+
+    bytes_leidos = 0;
+    total_leidos = 0;
+    buffer.clear();
+  }
+
+  close(source_descriptor);
+  close(destiny_descriptor);
+
+  return {};
 }
