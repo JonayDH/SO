@@ -1,21 +1,22 @@
 #include <iostream>
 #include <filesystem>
-
 #include <sys/stat.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include <unistd.h>
 #include <vector>
 #include <system_error>
 #include <format>
-
 #include <sys/types.h>
-#include <filesystem>
 #include <string>
 #include <expected>
 
-#include <iostream> // Borrar después de las pruebas
+// Esta función ya está completada
+std::unexpected<std::system_error> system_error_from_errno(std::string context) {
 
+  return std::unexpected(std::system_error(errno, std::system_category(), std::move(context)));
+}
+
+// Esta función ya está completada.
 bool ComprobarArgumentos(int argc, char* argv[]) {
 
   if (argc != 3) {
@@ -26,6 +27,7 @@ bool ComprobarArgumentos(int argc, char* argv[]) {
   return true;
 }
 
+// Esta función ya está completada.
 bool EsDirectorio(const std::string& ruta) {
 
   struct stat st;
@@ -45,6 +47,7 @@ bool EsDirectorio(const std::string& ruta) {
   return true;
 }
 
+// Esta función ya está completada.
 bool EsMismoArchivo(const std::string& origen_ruta, const std:: string& destino_ruta) {
 
   struct stat st_origen;
@@ -157,26 +160,16 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
   return {};
 }
 
-std::unexpected<std::system_error> system_error_from_errno(std::string context) {
-
-  return std::unexpected(std::system_error(errno, std::system_category(), std::move(context)));
-}
-
 int main(int argc, char* argv[]) {
 
   if (!ComprobarArgumentos(argc,argv)) {
 
-    std::cerr << "Error: argumentos inválidos" << std::endl;
+    std::cerr << "copy: se deben indicar los archivos ORIGEN y DESTINO." << std::endl;
     return 1;
   }
 
   std::string origen{argv[1]};
   std::string destino{argv[2]};
-
-  std::string ruta_final{};
-
-  std::cout << origen << std::endl;
-  std::cout << destino << std::endl;
 
   if (EsDirectorio(destino)) {
 
@@ -185,12 +178,13 @@ int main(int argc, char* argv[]) {
     
     destino_aux = destino_aux / origen_aux.filename();
 
-    ruta_final = destino_aux.string();
+    destino = destino_aux.string();
   }
 
   if (EsMismoArchivo(origen, destino)) {
 
-    std::cerr << "Error: el origen y el destino son los mismos" << std::endl;
+    std::cerr << "copy: ORIGEN y DESTINO son el mismo archivo." << std::endl;
+    return 1;
   }
 
   auto result = copy_file(origen, destino);
