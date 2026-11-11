@@ -6,6 +6,7 @@
 #include <unistd.h>
 #include <vector>
 #include <system_error>
+#include <format>
 
 #include <iostream> // Borrar después de las pruebas
 
@@ -64,7 +65,7 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
 
   if (source_descriptor == -1) {
 
-    return std::unexpected(std::system_error(errno, std::system_category(),"Error al leer el fichero"));
+    return system_error_from_errno(std::format("Error al abrir el fichero'{}'", src_path));
   }
 
   int destiny_descriptor = open(dest_path.c_str(), O_WRONLY | O_TRUNC);
@@ -72,13 +73,17 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
   if (destiny_descriptor == -1) {
 
     destiny_descriptor = open(dest_path.c_str(), O_WRONLY | O_CREAT, dst_perms);
+
+    if (destiny_descriptor == -1) {
+
+      return system_error_from_errno(std::format("Error al abrir el fichero'{}'", dest_path));
+    }
   }
 
   std::vector<uint8_t> buffer;
   size_t bytes_necesarios{131072};
   ssize_t bytes_leidos{};
   size_t total_leidos{};
-
 
   size_t bytes_needed_write{};
   size_t total_bytes_write{};
@@ -94,9 +99,7 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
 
       if (bytes_leidos == -1) {
 
-        close(source_descriptor);
-        close(destiny_descriptor);
-        return std::unexpected(std::system_error(errno, std::system_category(),"Error al leer el fichero"));
+        return system_error_from_errno(std::format("Error al leer en el fichero'{}'", src_path));
       } else if (bytes_leidos == 0) {
 
         break; // Fin del fichero
@@ -114,9 +117,7 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
 
       if (bytes_write == -1) {
 
-        close(source_descriptor);
-        close(destiny_descriptor);
-        return std::unexpected(std::system_error(errno, std::system_category(),"Error al leer el fichero"));
+        return system_error_from_errno(std::format("Error al escribir en el fichero'{}'", dest_path));
       }
 
       total_bytes_write += static_cast<size_t>(bytes_write);
@@ -137,8 +138,20 @@ std::expected<void, std::system_error> copy_file(const std::string& src_path, co
     buffer.clear();
   }
 
-  close(source_descriptor);
-  close(destiny_descriptor);
+  if (close(source_descriptor) == -1) {
+
+    return system_error_from_errno(std::format("Error al cerrar el fichero'{}'", src_path));
+  }
+  
+  if (close(destiny_descriptor) == -1) {
+
+    return system_error_from_errno(std::format("Error al cerrar el fichero'{}'", dest_path));
+  }
 
   return {};
+}
+
+std::unexpected<std::system_error> system_error_from_errno(std::string context) {
+
+  return std::unexpected(std::system_error(errno, std::system_category(), std::move(context)));
 }
