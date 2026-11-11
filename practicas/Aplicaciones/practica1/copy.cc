@@ -1,4 +1,5 @@
 #include <iostream>
+#include <filesystem>
 
 #include "funciones.h"
 
@@ -13,9 +14,19 @@ int main(int argc, char* argv[]) {
   std::string origen{argv[1]};
   std::string destino{argv[2]};
 
+  std::string ruta_final{};
+
+  std::cout << origen << std::endl;
+  std::cout << destino << std::endl;
+
   if (EsDirectorio(destino)) {
 
-    // destino = destino / filename(origen)
+    std::filesystem::path origen_aux{origen};
+    std::filesystem::path destino_aux{destino};
+    
+    destino_aux = destino_aux / origen_aux.filename();
+
+    ruta_final = destino_aux.string();
   }
 
   if (EsMismoArchivo(origen, destino)) {
@@ -23,10 +34,10 @@ int main(int argc, char* argv[]) {
     std::cerr << "Error: el origen y el destino son los mismos" << std::endl;
   }
 
-  auto result = CopyFile(origen, destino);
+  auto result = 
 
-  if (TieneError(result)) {
+  // if (TieneError(result)) {
 
-    std::cerr << "Error al copiar el archivo: " << result.error << std::endl;
-  }
+  //   std::cerr << "Error al copiar el archivo: " << result.error << std::endl;
+  // }
 }

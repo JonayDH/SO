@@ -1,7 +1,8 @@
 #ifndef FUNCIONES_H
 #define FUNCIONES_H
 
-#include <filesystem>
+#include <string>
+#include <expected>
 
 bool ComprobarArgumentos(int argc, char* argv[]);
 bool EsDirectorio(const std::string& ruta);
