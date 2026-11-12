@@ -56,7 +56,7 @@ bool is_same_file(const std::string& source_path, const std:: string& destinatio
 
   if (stat(source_path.c_str(), &st_source) == -1 || stat(destination_path.c_str(), &st_destination) == -1) {
 
-    return false;
+    return true;
 
   } else {
 
@@ -170,7 +170,7 @@ int main(int argc, char* argv[]) {
 
   if (!check_argcs(argc,argv)) {
 
-    std::cerr << "copy: se deben indicar los archivos SOURCE y DESTINO." << std::endl;
+    std::cerr << "copy: se deben indicar los archivos ORIGEN y DESTINO." << std::endl;
     return 1;
   }
 
@@ -189,7 +189,7 @@ int main(int argc, char* argv[]) {
 
   if (is_same_file(source, destination)) {
 
-    std::cerr << "copy: SOURCE y DESTINO son el mismo archivo." << std::endl;
+    std::cerr << "copy: ORIGEN y DESTINO son el mismo archivo." << std::endl;
     return 1;
   }
 
