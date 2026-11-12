@@ -56,7 +56,7 @@ bool is_same_file(const std::string& source_path, const std:: string& destinatio
 
   if (stat(source_path.c_str(), &st_source) == -1 || stat(destination_path.c_str(), &st_destination) == -1) {
 
-    return true;
+    return false;
 
   } else {
 
@@ -78,16 +78,15 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
     return system_error_from_errno(std::format("Error al abrir el fichero '{}'", source_path));
   }
 
-  int destination_descriptor = open(destination_path.c_str(), O_WRONLY | O_TRUNC);
+  int destination_descriptor = open(destination_path.c_str(), O_WRONLY | O_TRUNC | O_CREAT, dst_perms);
 
   if (destination_descriptor == -1) {
 
-    destination_descriptor = open(destination_path.c_str(), O_WRONLY | O_CREAT, dst_perms);
+    auto aux = system_error_from_errno(std::format("Error al abrir el fichero '{}'", destination_path));
 
-    if (destination_descriptor == -1) {
+    close (source_descriptor);
 
-      return system_error_from_errno(std::format("Error al abrir el fichero '{}'", destination_path));
-    }
+    return aux;
   }
 
   std::vector<uint8_t> buffer;
@@ -110,7 +109,12 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
 
       if (bytes_read == -1) {
 
-        return system_error_from_errno(std::format("Error al leer en el fichero '{}'", source_path));
+        auto aux = system_error_from_errno(std::format("Error al leer en el fichero '{}'", source_path));
+
+        close (source_descriptor);
+        close (destination_descriptor);
+
+        return aux;
       } else if (bytes_read == 0) {
 
         break; // Fin del fichero
@@ -128,7 +132,12 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
 
       if (bytes_written == -1) {
 
-        return system_error_from_errno(std::format("Error al escribir en el fichero '{}'", destination_path));
+        auto aux = system_error_from_errno(std::format("Error al escribir en el fichero '{}'", destination_path));
+
+        close (source_descriptor);
+        close (destination_descriptor);
+
+        return aux;
       }
 
       if (bytes_written == 0) {
@@ -153,15 +162,8 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
     buffer.clear();
   }
 
-  if (close(source_descriptor) == -1) {
-
-    return system_error_from_errno(std::format("Error al cerrar el fichero '{}'", source_path));
-  }
-  
-  if (close(destination_descriptor) == -1) {
-
-    return system_error_from_errno(std::format("Error al cerrar el fichero '{}'", destination_path));
-  }
+  close(source_descriptor);
+  close(destination_descriptor);
 
   return {};
 }
