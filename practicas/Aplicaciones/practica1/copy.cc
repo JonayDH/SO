@@ -93,58 +93,63 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
   std::vector<uint8_t> buffer;
 
   size_t bytes_needed_read{131072};
-  size_t total_bytes_readed{};
-  ssize_t bytes_readed{};
+  size_t total_bytes_read{};
+  ssize_t bytes_read{};
 
   size_t bytes_needed_write{};
-  size_t total_bytes_writen{};
-  ssize_t bytes_writen{};
+  size_t total_bytes_written{};
+  ssize_t bytes_written{};
 
   while (true) {
 
-    while (total_bytes_readed < bytes_needed_read) {
+    while (total_bytes_read < bytes_needed_read) {
 
       buffer.resize(bytes_needed_read);
     
-      bytes_readed = read(source_descriptor,buffer.data() + total_bytes_readed,bytes_needed_read - total_bytes_readed);
+      bytes_read = read(source_descriptor,buffer.data() + total_bytes_read,bytes_needed_read - total_bytes_read);
 
-      if (bytes_readed == -1) {
+      if (bytes_read == -1) {
 
         return system_error_from_errno(std::format("Error al leer en el fichero '{}'", source_path));
-      } else if (bytes_readed == 0) {
+      } else if (bytes_read == 0) {
 
         break; // Fin del fichero
       }
 
-      total_bytes_readed += static_cast<size_t>(bytes_readed);
+      total_bytes_read += static_cast<size_t>(bytes_read);
     }
 
-    buffer.resize(total_bytes_readed);
-    bytes_needed_write = total_bytes_readed;
+    buffer.resize(total_bytes_read);
+    bytes_needed_write = total_bytes_read;
 
-    while (total_bytes_writen < bytes_needed_write) {
+    while (total_bytes_written < bytes_needed_write) {
 
-      bytes_writen = write(destination_descriptor,buffer.data() + total_bytes_writen,bytes_needed_write - total_bytes_writen);
+      bytes_written = write(destination_descriptor,buffer.data() + total_bytes_written,bytes_needed_write - total_bytes_written);
 
-      if (bytes_writen == -1) {
+      if (bytes_written == -1) {
 
         return system_error_from_errno(std::format("Error al escribir en el fichero '{}'", destination_path));
       }
 
-      total_bytes_writen += static_cast<size_t>(bytes_writen);
+      if (bytes_written == 0) {
+
+        break;
+      }
+
+      total_bytes_written += static_cast<size_t>(bytes_written);
     }
 
-    if (bytes_readed == 0) {
+    if (bytes_read == 0) {
 
       break; // Fin del archivo
     }
 
     bytes_needed_write = 0;
-    total_bytes_writen = 0;
-    bytes_writen = 0;
+    total_bytes_written = 0;
+    bytes_written = 0;
 
-    bytes_readed = 0;
-    total_bytes_readed = 0;
+    bytes_read = 0;
+    total_bytes_read = 0;
     buffer.clear();
   }
 
