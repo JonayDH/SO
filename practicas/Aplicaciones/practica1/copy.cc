@@ -83,11 +83,13 @@ int main(int argc, char* argv[]) {
 
   catch (const std::system_error& e) {
 
-    std::cerr << std::format("copy: error inesperado ({}): {}", e.code().value(), e.what());
+    std::cerr << std::format("copy: error inesperado ({}): {}", e.code().value(), e.what()) << std::endl;
   }
 
   catch (const std::exception& e) {
 
-    std::cerr << std::format("copy: error inesperado: {}", e.what());
+    std::cerr << std::format("copy: error inesperado: {}", e.what()) << std::endl;
   }
+
+  return EXIT_FAILURE;
 }
