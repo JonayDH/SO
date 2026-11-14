@@ -36,7 +36,7 @@
 
 #include "funciones.h"
 
-int main(int argc, char* argv[]) {
+int protected_main(int argc, char* argv[]) {
 
   if (!check_argcs(argc,argv)) {
 
@@ -72,4 +72,22 @@ int main(int argc, char* argv[]) {
   }
 
   return EXIT_SUCCESS;
+}
+
+int main(int argc, char* argv[]) {
+
+  try {
+
+    return protected_main(argc, argv);
+  }
+
+  catch (const std::system_error& e) {
+
+    std::cerr << std::format("copy: error inesperado ({}): {}", e.code().value(), e.what());
+  }
+
+  catch (const std::exception& e) {
+
+    std::cerr << std::format("copy: error inesperado: {}", e.what());
+  }
 }
