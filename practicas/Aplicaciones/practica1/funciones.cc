@@ -164,9 +164,9 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
 
   while (true) {
 
-    while (total_bytes_read < bytes_needed_read) {
+    buffer.resize(bytes_needed_read);
 
-      buffer.resize(bytes_needed_read);
+    while (total_bytes_read < bytes_needed_read) {
     
       bytes_read = read(source_descriptor,buffer.data() + total_bytes_read,bytes_needed_read - total_bytes_read);
 
