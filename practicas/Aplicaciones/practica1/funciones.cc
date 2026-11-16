@@ -203,11 +203,6 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
         return aux;
       }
 
-      if (bytes_written == 0) {
-
-        break;
-      }
-
       total_bytes_written += static_cast<size_t>(bytes_written);
     }
 
