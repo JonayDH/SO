@@ -1,7 +1,38 @@
+/**
+  * Universidad de La Laguna
+  * Escuela Superior de Ingeniería y Tecnología
+  * Grado en Ingeniería Informática
+  * Sistemas Operativos 2026/2027
+  *
+  * @file class.cc
+  * @author Jonay Déniz Hernández  alu0101791623@ull.edu.es
+  * @date Nov 21 2026
+  * @brief Definición de métodos relacionados con la compresión.
+  * @bug There are no known bugs
+  * @see https://campusvirtual.ull.es/2627/ingenieriaytecnologia/pluginfile.php/9516/mod_resource/content/22/practica-cpp.pdf
+  * 
+  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License 
+  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+  *
+  * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of 
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>. 
+  */
+
 #include <unistd.h>
+#include <vector>
+#include <string>
 
 #include "class.h"
 
+/**
+  * @brief Función que obtiene el comando de comando según el tipo de compresión.
+  * 
+  * @param compression Tipo de compresión.
+  * 
+  * @return Comando de compresión.
+  */
 
 std::string get_compression_command(Options::CompressionType compression) {
 
@@ -28,6 +59,14 @@ std::string get_compression_command(Options::CompressionType compression) {
       return "unknown";
   }
 }
+
+/**
+  * @brief Función que obtiene en donde se encuentra el comando de compresión.
+  * 
+  * @param command Nombre del comando.
+  * 
+  * @return Ruta del commando o null.
+  */
 
 std::optional<std::string> find_command(std::string_view command) {
 
@@ -70,6 +109,14 @@ std::optional<std::string> find_command(std::string_view command) {
   }
 }
 
+/**
+  * @brief Función que obtiene el valor de una variable de entorno.
+  * 
+  * @param name Variable de entorno.
+  * 
+  * @return Valor de la variable de entorno.
+  */
+
 std::optional<std::string> get_enviroment_variable(const std::string& name) {
 
   char* value = getenv(name.c_str());
@@ -82,6 +129,14 @@ std::optional<std::string> get_enviroment_variable(const std::string& name) {
     return std::nullopt;
   }
 }
+
+/**
+  * @brief Función que devuelve el tipo de extensión de la compresión.
+  * 
+  * @param compression Tipo de compresión.
+  * 
+  * @return Extensión de la compresión.
+  */
 
 std::string get_compression_extension(Options::CompressionType compression) {
 
@@ -107,4 +162,72 @@ std::string get_compression_extension(Options::CompressionType compression) {
 
       return "unknown";
   }
+}
+
+/**
+  * @brief Función que comprueba los argumentos.
+  * 
+  * @param argc Número de argumentos.
+  * @param argv Argumentos.
+  * 
+  * @return Opción de compresión o tipo de error. 
+  */
+
+std::expected<Options, ParseArgsError> parse_arguments(int argc, char* argv[]) {
+
+  std::vector<std::string_view> args(argv + 1, argv + argc);
+  Options options;
+
+  bool compression_selected{false};
+
+  for (auto it = args.begin(), end = args.end(); it != end; ++it) {
+
+    if (*it == "-z") {
+
+      if (compression_selected) {
+
+        return std::unexpected(ParseArgsError::multiple_compression_options);
+      }
+
+      options.compression = Options::CompressionType::GZIP;
+      compression_selected = true;
+    } else if (*it == "-j") {
+
+      if (compression_selected) {
+
+        return std::unexpected(ParseArgsError::multiple_compression_options);
+      }
+
+      options.compression = Options::CompressionType::BZIP2;
+      compression_selected = true;
+    } else if (*it == "-x") {
+
+      if (compression_selected) {
+
+        return std::unexpected(ParseArgsError::multiple_compression_options);
+      }
+
+      options.compression = Options::CompressionType::XZ;
+      compression_selected = true;
+    } else if (it->starts_with("-")) {
+
+      return std::unexpected(ParseArgsError::unknown_option);
+    } else if (options.source_path.empty()) {
+
+      options.source_path = *it;
+    } else if (options.dest_path.empty()) {
+
+      options.dest_path = *it;
+    } else {
+
+      return std::unexpected(ParseArgsError::too_many_arguments);
+    }
+  }
+
+  if (options.source_path.empty() || options.dest_path.empty()) {
+
+    return std::unexpected(ParseArgsError::missing_arguments);
+  }
+
+  return options;
 }

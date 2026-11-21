@@ -21,18 +21,12 @@
   */
 
 #include <filesystem>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <vector>
 #include <system_error>
 #include <format>
 #include <sys/types.h>
 #include <string>
 #include <expected>
-#include <cerrno>
 #include <signal.h>
-
 #include <iostream>
 
 #include "funciones.h"
@@ -50,15 +44,55 @@ int protected_main(int argc, char* argv[]) {
     return EXIT_FAILURE;
   }
 
+  auto arguments_result = parse_arguments(argc, argv);
 
-  // if (!check_argcs(argc,argv)) {
+  if (!arguments_result.has_value()) {
 
-  //   std::cerr << "copy: se deben indicar los archivos ORIGEN y DESTINO." << std::endl;
-  //   return EXIT_FAILURE;
-  // }
+    switch (arguments_result.error()) {
 
-  std::string source{argv[1]};
-  std::string destination{argv[2]};
+      case ParseArgsError::unknown_option:
+
+        std::cerr << "copy: Opción desconocida." << std::endl;
+        break;
+
+      case ParseArgsError::multiple_compression_options:
+
+        std::cerr << "copy: Solo se admite una opción de compresión." << std::endl;
+        break;
+
+      case ParseArgsError::missing_arguments:
+
+        std::cerr << "copy: Faltan argumentos." << std::endl;
+        break;
+
+      case ParseArgsError::too_many_arguments:
+
+        std::cerr << "copy: Demasiados argumentos." << std::endl;
+        break;
+    }
+
+    print_usage();
+    return EXIT_FAILURE;
+  }
+
+  Options options = arguments_result.value();
+
+  std::optional<std::string> compression_path{};
+
+  if (options.compression != Options::CompressionType::NONE) {
+
+    auto command = get_compression_command(options.compression);
+    compression_path = find_command(command);
+
+    if (!compression_path.has_value()) {
+
+      std::cerr << std::format("copy: '{}' no está instalado.", command) << std::endl;
+      return EXIT_FAILURE;
+    }
+  }
+
+  std::string source{options.source_path};
+  std::string destination{options.dest_path};
 
   if (is_directory(destination)) {
 
@@ -70,13 +104,23 @@ int protected_main(int argc, char* argv[]) {
     destination = destination_aux.string();
   }
 
+  destination += get_compression_extension(options.compression);
+
   if (is_same_file(source, destination)) {
 
     std::cerr << "copy: ORIGEN y DESTINO son el mismo archivo." << std::endl;
     return EXIT_FAILURE;
   }
 
-  auto result = copy_file(source, destination);
+  std::expected<void,std::system_error> result{};
+
+  if (options.compression != Options::CompressionType::NONE) {
+
+    result = copy_file_compressed(source, destination, compression_path.value());
+  } else {
+
+    result = copy_file(source, destination);
+  }
 
   if (!result.has_value()) {
 
