@@ -31,6 +31,7 @@
 #include <string>
 #include <expected>
 #include <cerrno>
+#include <signal.h>
 
 #include <iostream>
 
@@ -38,11 +39,23 @@
 
 int protected_main(int argc, char* argv[]) {
 
-  if (!check_argcs(argc,argv)) {
+  sigset_t sigpipe_set;
 
-    std::cerr << "copy: se deben indicar los archivos ORIGEN y DESTINO." << std::endl;
+  sigemptyset(&sigpipe_set);
+  sigaddset(&sigpipe_set, SIGPIPE);
+
+  if (sigprocmask(SIG_BLOCK, &sigpipe_set, nullptr) == -1) {
+
+    std::cerr << "copy: Error al bloquear la señal SIGPIPE." << std::endl;
     return EXIT_FAILURE;
   }
+
+
+  // if (!check_argcs(argc,argv)) {
+
+  //   std::cerr << "copy: se deben indicar los archivos ORIGEN y DESTINO." << std::endl;
+  //   return EXIT_FAILURE;
+  // }
 
   std::string source{argv[1]};
   std::string destination{argv[2]};

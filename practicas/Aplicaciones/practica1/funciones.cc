@@ -31,8 +31,10 @@
 #include <string>
 #include <expected>
 #include <cerrno>
+#include <sys/wait.h>
 
 #include "funciones.h"
+#include "class.h"
 
 /**
   * @brief Función que obtiene el error del sistema mediante errno.
@@ -203,11 +205,6 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
         return aux;
       }
 
-      if (bytes_written == 0) {
-
-        break;
-      }
-
       total_bytes_written += static_cast<size_t>(bytes_written);
     }
 
@@ -230,3 +227,5 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
 
   return {};
 }
+
+
