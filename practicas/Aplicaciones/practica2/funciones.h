@@ -6,7 +6,7 @@
   *
   * @file funciones.h
   * @author Jonay Déniz Hernández  alu0101791623@ull.edu.es
-  * @date Nov 14 2026
+  * @date Nov 22 2026
   * @brief Funciones necesarias para el main.
   * @bug There are no known bugs
   * @see https://campusvirtual.ull.es/2627/ingenieriaytecnologia/pluginfile.php/9516/mod_resource/content/22/practica-cpp.pdf
@@ -32,12 +32,14 @@
 
 #include "class.h"
 
-void print_usage();
-std::unexpected<std::system_error> system_error_from_errno(const std::string& context);
-bool check_argcs(int argc, char* argv[]);
+// Tema 1
 bool is_directory(const std::string& path);
 bool is_same_file(const std::string& source_path, const std:: string& destination_path);
-std::expected<void, std::system_error> copy_file_compressed(const std::string& source_path, const std::string& destination_path, const std::string& compression_path, mode_t dst_perms = 0644);
 std::expected<void, std::system_error> copy_file(const std::string& source_path, const std::string& destination_path, mode_t dst_perms = 0644);
+std::unexpected<std::system_error> system_error_from_errno(const std::string& context);
+
+// Tema 2
+void print_usage();
+std::expected<void, std::system_error> copy_file_compressed(const std::string& source_path, const std::string& destination_path, const std::string& compression_path, mode_t dst_perms = 0644);
 
 #endif

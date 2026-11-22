@@ -6,7 +6,7 @@
   *
   * @file funciones.cc
   * @author Jonay Déniz Hernández  alu0101791623@ull.edu.es
-  * @date Nov 14 2026
+  * @date Nov 22 2026
   * @brief Funciones necesarias para el main.
   * @bug There are no known bugs
   * @see https://campusvirtual.ull.es/2627/ingenieriaytecnologia/pluginfile.php/9516/mod_resource/content/22/practica-cpp.pdf
@@ -37,12 +37,7 @@
 #include "funciones.h"
 #include "class.h"
 
-/// @brief Función que imprime el uso del programa.
-
-void print_usage() {
-
-  std::cerr << "uso: copy [-z | -j | -x] ORIGEN DESTINO" << std::endl;
-}
+// Tema 1
 
 /**
   * @brief Función que obtiene el error del sistema mediante errno.
@@ -55,25 +50,6 @@ void print_usage() {
 std::unexpected<std::system_error> system_error_from_errno(const std::string& context) {
 
   return std::unexpected(std::system_error(errno, std::system_category(), std::move(context)));
-}
-
-/**
-  * @brief Función que comprueba si el número de argumento es correcto.
-  * 
-  * @param argc Número de argumentos.
-  * @param argv Argumentos. 
-  * 
-  * @return True si es correcto, false si no.
-  */
-
-bool check_argcs(int argc, char* argv[]) {
-
-  if (argc != 3) {
-
-    return false;
-  }
-
-  return true;
 }
 
 /**
@@ -236,6 +212,15 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
   return {};
 }
 
+// Tema 2
+
+/// @brief Función que imprime el uso del programa.
+
+void print_usage() {
+
+  std::cerr << "uso: copy [-z | -j | -x] ORIGEN DESTINO" << std::endl;
+}
+
 /**
   * @brief Función que copia un fichero en otro fichero de manera comprimida.
   * 
@@ -283,47 +268,38 @@ std::expected<void, std::system_error> copy_file_compressed(const std::string& s
     close(pipefd[1]);
     close(source_descriptor);
 
-    int aux{};
+    int destination_descriptor{};
 
-    aux = dup2(pipefd[0], STDIN_FILENO);
-
-    if (aux == -1) {
+    if ((dup2(pipefd[0], STDIN_FILENO)) == -1) {
 
       _exit(125);
     }
 
     close(pipefd[0]);
 
-    int destination_descriptor = open(destination_path.c_str(), O_WRONLY | O_TRUNC | O_CREAT, dst_perms);
-
-    if (destination_descriptor == -1) {
+    if((destination_descriptor = open(destination_path.c_str(), O_WRONLY | O_TRUNC | O_CREAT, dst_perms)) == -1) {
 
       _exit(125);
     }
 
-    aux = dup2(destination_descriptor, STDOUT_FILENO);
+    if((dup2(destination_descriptor, STDOUT_FILENO)) == -1) {
 
-    if (aux == -1) {
-
-      close(destination_descriptor);
+      close (destination_descriptor);
       _exit(125);
     }
+
     close(destination_descriptor);
 
     sigset_t empty_mask;
-    int result = sigemptyset(&empty_mask);
-
-    if (result == -1) {
+    if ((sigemptyset(&empty_mask)) == -1) {
 
       _exit(125);
     }
 
-    result = sigprocmask(SIG_SETMASK, &empty_mask, nullptr);
-
-    if (result == -1) {
+    if ((sigprocmask(SIG_SETMASK, &empty_mask, nullptr)) == -1) {
 
       _exit(125);
-    }  
+    }
 
     char* args[] = {const_cast<char*>(compression_path.c_str()),nullptr};
     execv(compression_path.c_str(), args);
@@ -418,7 +394,6 @@ std::expected<void, std::system_error> copy_file_compressed(const std::string& s
       bytes_read = 0;
       total_bytes_read = 0;
       buffer.clear();
-
     }
 
     int status;

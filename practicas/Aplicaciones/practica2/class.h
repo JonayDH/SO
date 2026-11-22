@@ -50,10 +50,10 @@ enum class ParseArgsError {
   too_many_arguments,
 };
 
-std::expected<Options, ParseArgsError> parse_arguments(int argc, char* argv[]);
 std::string get_compression_command(Options::CompressionType compression);
 std::optional<std::string> find_command(std::string_view command);
 std::optional<std::string> get_enviroment_variable(const std::string& name);
 std::string get_compression_extension(Options::CompressionType compression);
+std::expected<Options, ParseArgsError> parse_arguments(int argc, char* argv[]);
 
 #endif

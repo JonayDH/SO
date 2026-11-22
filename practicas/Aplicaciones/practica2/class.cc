@@ -23,6 +23,8 @@
 #include <unistd.h>
 #include <vector>
 #include <string>
+#include <expected>
+#include <optional>
 
 #include "class.h"
 

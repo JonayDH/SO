@@ -6,7 +6,7 @@
   *
   * @file copy.cc
   * @author Jonay Déniz Hernández  alu0101791623@ull.edu.es
-  * @date Nov 14 2026
+  * @date Nov 22 2026
   * @brief Programa que copia un archivo (replica el comportamiento del comando cp)
   * @bug There are no known bugs
   * @see https://campusvirtual.ull.es/2627/ingenieriaytecnologia/pluginfile.php/9516/mod_resource/content/22/practica-cpp.pdf
