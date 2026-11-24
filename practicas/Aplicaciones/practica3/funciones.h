@@ -38,12 +38,12 @@
 // Tema 1
 bool is_directory(const std::string& path);
 bool is_same_file(const std::string& source_path, const std:: string& destination_path);
-std::expected<void, std::system_error> copy_file(const std::string& source_path, const std::string& destination_path, mode_t dst_perms = 0644);
+std::expected<void, std::system_error> copy_file(const std::string& source_path, const std::string& destination_path, CopyProgress& progress, std::stop_token stop_token ,mode_t dst_perms = 0644);
 std::unexpected<std::system_error> system_error_from_errno(const std::string& context);
 
 // Tema 2
 void print_usage();
-std::expected<void, std::system_error> copy_file_compressed(const std::string& source_path, const std::string& destination_path, const std::string& compression_path, mode_t dst_perms = 0644);
+std::expected<void, std::system_error> copy_file_compressed(const std::string& source_path, const std::string& destination_path, const std::string& compression_path, CopyProgress& progress, std::stop_token stop_token, mode_t dst_perms = 0644);
 
 // Tema 3
 std::string make_dest_path(const std::string& src_path, const Options& options);

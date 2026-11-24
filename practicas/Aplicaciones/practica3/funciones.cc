@@ -118,7 +118,7 @@ bool is_same_file(const std::string& source_path, const std:: string& destinatio
   * @return void si no hubo ningún error, system_error si algo salio mal.
   */
 
-std::expected<void, std::system_error> copy_file(const std::string& source_path, const std::string& destination_path, mode_t dst_perms) {
+std::expected<void, std::system_error> copy_file(const std::string& source_path, const std::string& destination_path, CopyProgress& progress, std::stop_token stop_token , mode_t dst_perms) {
 
   int source_descriptor = open(source_path.c_str(), O_RDONLY);
 
@@ -149,6 +149,15 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
   ssize_t bytes_written{};
 
   while (true) {
+
+    if (stop_token.stop_requested()) {
+
+      close (source_descriptor);
+      close (destination_descriptor);
+      unlink(destination_path.c_str());
+
+      return std::unexpected(std::system_error(ECANCELED, std::system_category(), std::format("Se ha cancelado la copia.")));
+    }
 
     while (total_bytes_read < bytes_needed_read) {
 
@@ -190,6 +199,7 @@ std::expected<void, std::system_error> copy_file(const std::string& source_path,
       }
 
       total_bytes_written += static_cast<size_t>(bytes_written);
+      progress.copied_bytes += static_cast<size_t>(bytes_written);
     }
 
     if (bytes_read == 0) {
@@ -232,7 +242,7 @@ void print_usage() {
   * @return void si no hubo ningún error, system_error si algo salio mal.
   */
 
-std::expected<void, std::system_error> copy_file_compressed(const std::string& source_path, const std::string& destination_path, const std::string& compression_path, mode_t dst_perms) {
+std::expected<void, std::system_error> copy_file_compressed(const std::string& source_path, const std::string& destination_path, const std::string& compression_path, CopyProgress& progress, std::stop_token stop_token, mode_t dst_perms) {
 
   int source_descriptor = open(source_path.c_str(), O_RDONLY);
 
@@ -334,6 +344,17 @@ std::expected<void, std::system_error> copy_file_compressed(const std::string& s
 
     while (true) {
 
+      if (stop_token.stop_requested()) {
+
+        close (pipefd[1]);
+        close (source_descriptor);
+        int status;
+        waitpid(pid, &status, 0);
+        unlink(destination_path.c_str());
+
+        return std::unexpected(std::system_error(ECANCELED, std::system_category(), std::format("Se ha cancelado la copia.")));
+      }
+
       while (total_bytes_read < bytes_needed_read) {
 
         buffer.resize(bytes_needed_read);
@@ -378,6 +399,7 @@ std::expected<void, std::system_error> copy_file_compressed(const std::string& s
         }
 
         total_bytes_written += static_cast<size_t>(bytes_written);
+        progress.copied_bytes += static_cast<size_t>(bytes_written);
       }
 
       if (bytes_read == 0) {
@@ -503,6 +525,7 @@ void wait_for_signals(std::stop_token stop_token, sigset_t signal_set, std::stop
       }
 
       auto aux = system_error_from_errno(std::format("Error al esperar las señales."));
+      std::cerr << aux.error().what() << std::endl;
       return;
     }
 
