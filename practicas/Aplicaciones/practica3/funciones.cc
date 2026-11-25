@@ -538,14 +538,15 @@ void wait_for_signals(std::stop_token stop_token, sigset_t signal_set, std::stop
 
       for (size_t i{}; i < progress.size(); i++) {
 
-        std::cout << "Source: " << progress[i].src_path << " Bytes copied: " << progress[i].copied_bytes << " Total size: " << progress[i].total_bytes << " Percentage: ";
-
         if (progress[i].total_bytes == 0) {
 
-          std::cout << "N/A" << std::endl;
+          std::string message = std::format("Source: '{}' Bytes copied: '{}' Total size: '{}' Percentage: N/A", progress[i].src_path, progress[i].copied_bytes.load(), progress[i].total_bytes);
+          std::cout << message << std::endl;
+
         } else {
 
-          std::cout << static_cast<double>(progress[i].copied_bytes) / static_cast<double>(progress[i].total_bytes) * 100 << std::endl;
+          std::string message = std::format("Source: '{}' Bytes copied: '{}' Total size: '{}' Percentage: '{}'", progress[i].src_path, progress[i].copied_bytes.load(), progress[i].total_bytes, static_cast<double>(progress[i].copied_bytes) / static_cast<double>(progress[i].total_bytes) * 100);
+          std::cout << message << std::endl;
         }
       }
     }
