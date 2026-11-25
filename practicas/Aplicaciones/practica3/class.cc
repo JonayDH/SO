@@ -58,7 +58,7 @@ std::string get_compression_command(Options::CompressionType compression) {
 
     default:
 
-      return "unknown";
+      return "none";
   }
 }
 
@@ -162,7 +162,7 @@ std::string get_compression_extension(Options::CompressionType compression) {
 
     default:
 
-      return "unknown";
+      return "";
   }
 }
 

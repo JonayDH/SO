@@ -50,5 +50,6 @@ std::string make_dest_path(const std::string& src_path, const Options& options);
 std::uintmax_t get_file_size(const std::string& src_path);
 std::expected<sigset_t, std::system_error> block_signals();
 void wait_for_signals(std::stop_token stop_token, sigset_t signal_set, std::stop_source copy_stop, const std::vector<CopyProgress>& progress);
+void copy_worker(const Options& options, std::vector<CopyProgress>& progress, bool& failed, std::stop_token stop_token);
 
 #endif

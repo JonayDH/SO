@@ -551,3 +551,17 @@ void wait_for_signals(std::stop_token stop_token, sigset_t signal_set, std::stop
     }
   }  
 }
+
+
+
+void copy_worker(const Options& options, std::vector<CopyProgress>& progress, bool& failed, std::stop_token stop_token) {
+
+  for (size_t i{}; i < options.src_paths.size(); i++) {
+
+    if (get_compression_command(options.compression) == "none") {
+
+    } else {
+      
+    }
+  }
+}

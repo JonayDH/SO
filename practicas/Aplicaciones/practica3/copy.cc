@@ -28,6 +28,7 @@
 #include <expected>
 #include <signal.h>
 #include <iostream>
+#include <thread>
 
 #include "funciones.h"
 #include "copyprogress.h"
@@ -113,8 +114,13 @@ int protected_main(int argc, char* argv[]) {
     count++;
   }
 
+  bool copy_failed{false};
+
+  std::jthread signal_thread(wait_for_signals(), signal_set, copy_stop, std::cref(progress));
   
-  
+  {
+    std::jthread copy_thread(copy_worker, std::cref(options), std::ref(progress), std::ref(copy_failed), copy_stop.get_token());
+  }
 
   // if (is_directory(destination)) {
 
