@@ -114,6 +114,8 @@ bool is_same_file(const std::string& source_path, const std:: string& destinatio
   * @param source_path Ruta del fichero a copiar.
   * @param destination_path Ruta del fichero en donde dejar la copia.
   * @param dst_perms Permisos que tendrá el fichero donde se dejará la copia.
+  * @param progress Progreso de la copia para cada fichero.
+  * @param stop_stoken Token de parada.
   * 
   * @return void si no hubo ningún error, system_error si algo salio mal.
   */
@@ -238,7 +240,9 @@ void print_usage() {
   * @param destination_path Ruta del fichero en donde dejar la copia.
   * @param compression_path Ruta de donde se encuentra el método de compresión con el que comprimir.
   * @param dst_perms Permisos que tendrá el fichero donde se dejará la copia.
-  * 
+  * @param progress Progreso de la copia para cada fichero.
+  * @param stop_stoken Token de parada.
+  *  
   * @return void si no hubo ningún error, system_error si algo salio mal.
   */
 
@@ -454,6 +458,14 @@ std::expected<void, std::system_error> copy_file_compressed(const std::string& s
   }
 }
 
+/**
+  * @brief Método que construye la ruta de destino basandote en la origen y las opciones seleccionadas.
+  * 
+  * @param src_path Ruta origen.
+  * @param options Opciones.
+  * 
+  * @return Ruta de destino. 
+  */
 
 std::string make_dest_path(const std::string& src_path, const Options& options) {
 
@@ -475,6 +487,14 @@ std::string make_dest_path(const std::string& src_path, const Options& options) 
   }
 }
 
+/**
+  * @brief Función que devuelve el tamaño de un fichero.
+  * 
+  * @param src_path Ruta del fichero. 
+  * 
+  * @return Tamaño del fichero.
+  */
+
 std::uintmax_t get_file_size(const std::string& src_path) {
 
   struct stat st;
@@ -488,6 +508,11 @@ std::uintmax_t get_file_size(const std::string& src_path) {
   }
 }
 
+/**
+  * @brief Función que bloquea las señales necesarias
+  * 
+  * @return sigset_t con las señales o system_error si no se pudieron bloquear las señales
+  */
 
 std::expected<sigset_t, std::system_error> block_signals() {
 
@@ -507,6 +532,15 @@ std::expected<sigset_t, std::system_error> block_signals() {
   
   return signal_set;
 }
+
+/**
+  * @brief Función que espera a unas ciertas señales para hacer unas ciertas acciones con ellas (hilo de señales).
+  * 
+  * @param stop_token Indica al hilo de señales cuando terminar.
+  * @param signal_set Señales a vigilar.
+  * @param copy_stop Solicita la cancelación de la copia.
+  * @param progress Contiene la información del progreso de cada archivo.
+  */
 
 void wait_for_signals(std::stop_token stop_token, sigset_t signal_set, std::stop_source copy_stop, const std::vector<CopyProgress>& progress) {
 
@@ -553,6 +587,14 @@ void wait_for_signals(std::stop_token stop_token, sigset_t signal_set, std::stop
   }  
 }
 
+/**
+  * @brief Función que recorre cada archivo para copiarlo según las opciones elegidas (hilo de copia).
+  * 
+  * @param options Opciones.
+  * @param progress Progreso de cada archivo.
+  * @param failed Indica si la copia ha fallado o no.
+  * @param stop_token Permite detectar si se ha solicitado la cancelación de la copia.
+  */
 
 void copy_worker(const Options& options, std::vector<CopyProgress>& progress, bool& failed, std::stop_token stop_token) {
 
