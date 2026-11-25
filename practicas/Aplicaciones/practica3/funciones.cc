@@ -553,15 +553,47 @@ void wait_for_signals(std::stop_token stop_token, sigset_t signal_set, std::stop
 }
 
 
-
 void copy_worker(const Options& options, std::vector<CopyProgress>& progress, bool& failed, std::stop_token stop_token) {
 
-  for (size_t i{}; i < options.src_paths.size(); i++) {
+  try {
+    for (size_t i{}; i < options.src_paths.size(); i++) {
 
-    if (get_compression_command(options.compression) == "none") {
+      std::expected<void,std::system_error> result{};
 
-    } else {
-      
+      if (get_compression_command(options.compression) == "none") {
+
+        result = copy_file(progress[i].src_path, progress[i].dest_path, progress[i], stop_token);
+      } else {
+        
+        result = copy_file_compressed(progress[i].src_path, progress[i].dest_path, get_compression_command(options.compression), progress[i], stop_token);
+      }
+
+      if (!result.has_value()) {
+
+        if (result.error().code().value() == ECANCELED) {
+
+          failed = true;
+          std::cerr << "copy: " << result.error().what() << std::endl;
+          break;
+        } else {
+
+          failed = true;
+          std::cerr << "copy: " << result.error().what() << std::endl;
+          continue;
+        }      
+      }
     }
+  }
+
+  catch (const std::system_error& e) {
+
+    failed = true;
+    std::cerr << std::format("copy: error inesperado ({}): {}", e.code().value(), e.what()) << std::endl;
+  }
+
+  catch (const std::exception& e) {
+
+    failed = true;
+    std::cerr << std::format("copy: error inesperado: {}", e.what()) << std::endl;
   }
 }

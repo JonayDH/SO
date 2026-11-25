@@ -114,49 +114,31 @@ int protected_main(int argc, char* argv[]) {
     count++;
   }
 
-  bool copy_failed{false};
+  std::expected<sigset_t, std::system_error> signal_set_aux = block_signals();
 
-  std::jthread signal_thread(wait_for_signals(), signal_set, copy_stop, std::cref(progress));
+  if (!signal_set_aux.has_value()) {
+
+    std::cerr << "copy: no se pudieron bloquear las señales." << std::endl;
+    return EXIT_FAILURE;
+  }
+
+  bool copy_failed{false};
+  sigset_t signal_set = signal_set_aux.value();
+  std::stop_source copy_stop{};
+
+  std::jthread signal_thread(wait_for_signals, signal_set, copy_stop, std::cref(progress));
   
   {
     std::jthread copy_thread(copy_worker, std::cref(options), std::ref(progress), std::ref(copy_failed), copy_stop.get_token());
   }
 
-  // if (is_directory(destination)) {
+  if (copy_failed) {
 
-  //   std::filesystem::path source_aux{source};
-  //   std::filesystem::path destination_aux{destination};
-    
-  //   destination_aux = destination_aux / source_aux.filename();
+    return EXIT_FAILURE;
+  } else {
 
-  //   destination = destination_aux.string();
-  // }
-
-  // destination += get_compression_extension(options.compression);
-
-  // if (is_same_file(source, destination)) {
-
-  //   std::cerr << "copy: ORIGEN y DESTINO son el mismo archivo." << std::endl;
-  //   return EXIT_FAILURE;
-  // }
-
-  // std::expected<void,std::system_error> result{};
-
-  // if (options.compression != Options::CompressionType::NONE) {
-
-  //   result = copy_file_compressed(source, destination, compression_path.value());
-  // } else {
-
-  //   result = copy_file(source, destination);
-  // }
-
-  // if (!result.has_value()) {
-
-  //   std::cerr << "copy: " << result.error().what() << std::endl;
-  //   return EXIT_FAILURE;
-  // }
-
-  // return EXIT_SUCCESS;
+    return EXIT_SUCCESS;
+  }
 }
 
 int main(int argc, char* argv[]) {
