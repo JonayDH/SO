@@ -565,7 +565,11 @@ void copy_worker(const Options& options, std::vector<CopyProgress>& progress, bo
         result = copy_file(progress[i].src_path, progress[i].dest_path, progress[i], stop_token);
       } else {
         
-        result = copy_file_compressed(progress[i].src_path, progress[i].dest_path, get_compression_command(options.compression), progress[i], stop_token);
+
+        auto command = get_compression_command(options.compression);
+        std::optional<std::string> compression_path = find_command(command);
+        
+        result = copy_file_compressed(progress[i].src_path, progress[i].dest_path, compression_path.value(), progress[i], stop_token);
       }
 
       if (!result.has_value()) {
