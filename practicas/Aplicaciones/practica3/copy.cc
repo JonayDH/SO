@@ -34,7 +34,16 @@
 
 int protected_main(int argc, char* argv[]) {
 
+  sigset_t sigpipe_set;
 
+  sigemptyset(&sigpipe_set);
+  sigaddset(&sigpipe_set, SIGPIPE);
+
+  if (sigprocmask(SIG_BLOCK, &sigpipe_set, nullptr) == -1) {
+
+    std::cerr << "copy: Error al bloquear la señal SIGPIPE." << std::endl;
+    return EXIT_FAILURE;
+  }
 
   auto arguments_result = parse_arguments(argc, argv);
 
@@ -104,6 +113,7 @@ int protected_main(int argc, char* argv[]) {
     count++;
   }
 
+  
   
 
   // if (is_directory(destination)) {
