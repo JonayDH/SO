@@ -31,7 +31,8 @@
 #include <thread>
 
 #include "funciones.h"
-#include "copyprogress.h"
+#include "class.h"
+#include "threads.h"
 
 int protected_main(int argc, char* argv[]) {
 
