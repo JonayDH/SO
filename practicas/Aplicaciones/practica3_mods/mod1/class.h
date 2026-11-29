@@ -7,7 +7,7 @@
   * @file class.h
   * @author Jonay Déniz Hernández  alu0101791623@ull.edu.es
   * @date Nov 21 2026
-  * @brief Declaración de métodos relacionados con la compresión.
+  * @brief Declaración de structs y métodos relacionados con los mismos.
   * @bug There are no known bugs
   * @see https://campusvirtual.ull.es/2627/ingenieriaytecnologia/pluginfile.php/9516/mod_resource/content/22/practica-cpp.pdf
   * 
@@ -27,6 +27,7 @@
 #include <vector>
 #include <optional>
 #include <expected>
+#include <atomic>
 
 struct Options {
 
@@ -48,6 +49,15 @@ enum class ParseArgsError {
   unknown_option,
   multiple_compression_options,
   missing_arguments,
+};
+
+// Este struct es del tema 3, el resto es del tema 2
+struct CopyProgress {
+
+  std::string src_path;
+  std::string dest_path;
+  std::uintmax_t total_bytes;
+  std::atomic<std::uintmax_t> copied_bytes = 0;
 };
 
 std::string get_compression_command(Options::CompressionType compression);

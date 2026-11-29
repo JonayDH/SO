@@ -29,11 +29,9 @@
 #include <sys/types.h>
 #include <string>
 #include <expected>
-
 #include <stop_token>
 
 #include "class.h"
-#include "copyprogress.h"
 
 // Tema 1
 bool is_directory(const std::string& path);
@@ -49,7 +47,5 @@ std::expected<void, std::system_error> copy_file_compressed(const std::string& s
 std::string make_dest_path(const std::string& src_path, const Options& options);
 std::uintmax_t get_file_size(const std::string& src_path);
 std::expected<sigset_t, std::system_error> block_signals();
-void wait_for_signals(std::stop_token stop_token, sigset_t signal_set, std::stop_source copy_stop, const std::vector<CopyProgress>& progress);
-void copy_worker(const Options& options, std::vector<CopyProgress>& progress, bool& failed, std::stop_token stop_token);
 
 #endif

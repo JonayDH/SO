@@ -31,7 +31,8 @@
 #include <thread>
 
 #include "funciones.h"
-#include "copyprogress.h"
+#include "class.h"
+#include "threads.h"
 
 int protected_main(int argc, char* argv[]) {
 
@@ -127,11 +128,13 @@ int protected_main(int argc, char* argv[]) {
   std::stop_source copy_stop{};
 
   std::jthread signal_thread(wait_for_signals, signal_set, copy_stop, std::cref(progress));
+  
   {
-    std::vector<std::jthread> threads;
-    for(int thread_id=0; thread_id<progress.size(); thread_id++)
-    {
-      threads.emplace_back(copy_worker, std::cref(options), thread_id, std::ref(progress), std::ref(copy_failed), copy_stop.get_token());
+    std::vector<std::jthread> copy_threads;
+
+    for (size_t i{}; i < options.src_paths.size(); i++) {
+
+      copy_threads.emplace_back(copy_worker, std::cref(options), std::ref(progress[i]), std::ref(copy_failed), copy_stop.get_token());
     }
   }
 
