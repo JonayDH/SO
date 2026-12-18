@@ -8,6 +8,7 @@
 # Funciones
 
 # - archivo existe
+
 function directory_exist() {
 
   if [[ -d "$1" ]]; then
