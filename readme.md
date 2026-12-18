@@ -22,8 +22,19 @@ Material de la asignatura de Sistemas Operativos: apuntes, preguntas de cuestion
 
 Algunas carpetas de ejercicios contienen un README propio con el enunciado, requisitos y observaciones sobre la implementación.
 
-## Uso
+---
 
-Consulta las carpetas por materia y tema. Para compilar o ejecutar cada ejercicio, revisa su Makefile y el README local si existe. Los programas que utilizan llamadas POSIX están destinados a un entorno compatible con POSIX; los requisitos concretos dependen del ejercicio.
+## ⭐ Apoya el proyecto
 
-El repositorio reúne material académico y distintas versiones de ejercicios; algunas soluciones están incompletas o se conservan como material de práctica.
+Si este repositorio te ha resultado útil, considera dejar una ⭐ en GitHub.
+Es una forma sencilla de mostrar apoyo y ayuda a que más estudiantes encuentren estos recursos.
+
+--- 
+
+## Descargo de responsabilidad
+
+*Este proyecto se proporciona tal cual, sin garantías de ningún tipo, expresas o implícitas.*
+
+*El autor no se hace responsable de posibles errores, fallos, daños o problemas derivados del uso, modificación o distribución de este código.*
+
+*El uso de este software es bajo la responsabilidad exclusiva del usuario.*
